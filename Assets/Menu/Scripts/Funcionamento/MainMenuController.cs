@@ -7,14 +7,6 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject settingsPanel;
 
-    [Header("Cena de jogo")]
-    [SerializeField] private string gameSceneName = "Game";
-
-    public void OnPlayButton()
-    {
-        SceneManager.LoadScene(gameSceneName);
-    }
-
     public void OnSettingsButton()
     {
         mainMenuPanel.SetActive(false);

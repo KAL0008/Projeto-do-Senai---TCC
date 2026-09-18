@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/SelecionarFases.unity
+    guid: 82681db4675bdc34da40e67e0b0545e2
+  - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: 5fcde65b0265d4e4788481d18afa9574
   m_configObjects:

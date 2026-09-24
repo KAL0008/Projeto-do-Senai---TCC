@@ -8,15 +8,22 @@ public class DeliveryManager : MonoBehaviour
     public ScoreManager scoreManager;
     public SatisfactionManager satisfactionManager;
     public CO2Manager co2Manager;
+    public CostManager costManager;
+    public MoneyManager moneyManager;
 
     [Header("Interface")]
-    public GameObject deliveryMessage;
     public TMP_Text timerText;
     public GameObject timeUpMessage;
+    public TMP_Text deliveriesText;
+
+    [Header("Resultado da Entrega")]
+    public GameObject deliveryResultPanel;
+    public TMP_Text deliveryResultText;
 
     [Header("Delivery")]
     public float deliveryTime = 30f;
-    public float newDeliveryDelay = 2f;
+    public float newDeliveryDelay = 3f;
+    public int deliveriesToFinish = 10;
 
     private float currentDeliveryTime;
 
@@ -24,17 +31,21 @@ public class DeliveryManager : MonoBehaviour
     private bool timeExpired = false;
     private bool waitingForNextDelivery = false;
 
+    private int completedDeliveries = 0;
+
     void Start()
     {
-        if (deliveryMessage != null)
-        {
-            deliveryMessage.SetActive(false);
-        }
-
         if (timeUpMessage != null)
         {
             timeUpMessage.SetActive(false);
         }
+
+        if (deliveryResultPanel != null)
+        {
+            deliveryResultPanel.SetActive(false);
+        }
+
+        UpdateDeliveriesText();
 
         StartDelivery();
     }
@@ -46,6 +57,11 @@ public class DeliveryManager : MonoBehaviour
 
     public void StartDelivery()
     {
+        if (IsGameFinished())
+        {
+            return;
+        }
+
         currentDeliveryTime =
             deliveryTime;
 
@@ -53,14 +69,14 @@ public class DeliveryManager : MonoBehaviour
         timeExpired = false;
         waitingForNextDelivery = false;
 
-        if (deliveryMessage != null)
-        {
-            deliveryMessage.SetActive(false);
-        }
-
         if (timeUpMessage != null)
         {
             timeUpMessage.SetActive(false);
+        }
+
+        if (deliveryResultPanel != null)
+        {
+            deliveryResultPanel.SetActive(false);
         }
 
         if (co2Manager != null)
@@ -75,7 +91,8 @@ public class DeliveryManager : MonoBehaviour
     {
         if (
             deliveryCompleted ||
-            timeExpired
+            timeExpired ||
+            IsGameFinished()
         )
         {
             return;
@@ -128,6 +145,10 @@ public class DeliveryManager : MonoBehaviour
 
         deliveryCompleted = true;
 
+        completedDeliveries++;
+
+        UpdateDeliveriesText();
+
         if (
             !timeExpired &&
             scoreManager != null
@@ -164,47 +185,148 @@ public class DeliveryManager : MonoBehaviour
                     "Eficiência ambiental"
                 );
             }
+        }
 
-            Debug.Log(
-                "CO2 gerado nesta entrega: " +
-                co2Manager
-                    .GetDeliveryCO2() +
-                " g"
+        float deliveryCost = 0f;
+
+        if (costManager != null)
+        {
+            deliveryCost =
+                costManager.GetDeliveryCost();
+        }
+
+        if (moneyManager != null)
+        {
+            moneyManager.CompleteDelivery(
+                deliveryCost
             );
         }
 
-        if (deliveryMessage != null)
-        {
-            deliveryMessage.SetActive(true);
-        }
+        ShowDeliveryResult(
+            deliveryCost
+        );
 
         Debug.Log(
             "ENTREGA CONCLUÍDA! " +
-            "Tempo restante: " +
-            Mathf.CeilToInt(
-                currentDeliveryTime
-            ) +
-            "s"
+            "Total de entregas: " +
+            completedDeliveries
         );
+
+        if (IsGameFinished())
+        {
+            Debug.Log(
+                "META DE ENTREGAS ATINGIDA!"
+            );
+        }
+    }
+
+    void ShowDeliveryResult(
+        float deliveryCost
+    )
+    {
+        if (deliveryResultText == null)
+        {
+            return;
+        }
+
+        float deliveryCO2 = 0f;
+        float deliveryProfit = 0f;
+        string environmentalResult = "";
+
+        if (co2Manager != null)
+        {
+            deliveryCO2 =
+                co2Manager.GetDeliveryCO2();
+
+            environmentalResult =
+                co2Manager
+                    .GetEnvironmentalResult();
+        }
+
+        if (moneyManager != null)
+        {
+            deliveryProfit =
+                moneyManager
+                    .GetLastDeliveryProfit();
+        }
+
+        string timeResult;
+
+        if (timeExpired)
+        {
+            timeResult =
+                "Prazo: ESGOTADO";
+        }
+        else
+        {
+            timeResult =
+                "Tempo restante: " +
+                Mathf.CeilToInt(
+                    currentDeliveryTime
+                ) +
+                "s";
+        }
+
+        deliveryResultText.text =
+            "ENTREGA CONCLUÍDA!\n\n" +
+            timeResult +
+            "\nCusto: R$ " +
+            deliveryCost.ToString("0.00") +
+            "\nCO2: " +
+            deliveryCO2.ToString("0") +
+            " g" +
+            "\nLucro: R$ " +
+            deliveryProfit.ToString("0.00") +
+            "\n\n" +
+            environmentalResult;
+
+        if (deliveryResultPanel != null)
+        {
+            deliveryResultPanel.SetActive(true);
+        }
+    }
+
+    void UpdateDeliveriesText()
+    {
+        if (deliveriesText != null)
+        {
+            deliveriesText.text =
+                "Entregas: " +
+                completedDeliveries +
+                "/" +
+                deliveriesToFinish;
+        }
     }
 
     public IEnumerator WaitForNextDelivery()
     {
         waitingForNextDelivery = true;
 
-        yield return new WaitForSeconds(
-            newDeliveryDelay
-        );
-
-        if (deliveryMessage != null)
-        {
-            deliveryMessage.SetActive(false);
-        }
+        yield return
+            new WaitForSeconds(
+                newDeliveryDelay
+            );
 
         if (timeUpMessage != null)
         {
             timeUpMessage.SetActive(false);
         }
+
+        if (deliveryResultPanel != null)
+        {
+            deliveryResultPanel.SetActive(false);
+        }
+    }
+
+    public void SetDeliveryTime(
+        float newTime
+    )
+    {
+        deliveryTime =
+            Mathf.Max(
+                1f,
+                newTime
+            );
     }
 
     public bool IsDeliveryCompleted()
@@ -222,8 +344,25 @@ public class DeliveryManager : MonoBehaviour
         return waitingForNextDelivery;
     }
 
+    public bool IsGameFinished()
+    {
+        return
+            completedDeliveries >=
+            deliveriesToFinish;
+    }
+
     public float GetCurrentDeliveryTime()
     {
         return currentDeliveryTime;
+    }
+
+    public int GetCompletedDeliveries()
+    {
+        return completedDeliveries;
+    }
+
+    public int GetDeliveriesToFinish()
+    {
+        return deliveriesToFinish;
     }
 }

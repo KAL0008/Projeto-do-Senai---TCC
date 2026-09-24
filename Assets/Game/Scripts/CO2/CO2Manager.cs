@@ -6,10 +6,9 @@ public class CO2Manager : MonoBehaviour
     [Header("Interface")]
     public TMP_Text co2Text;
     public TMP_Text deliveryCO2Text;
-    public TMP_Text environmentalResultText;
 
-    [Header("CO2")]
-    public float co2PerCell = 5f;
+    [Header("Managers")]
+    public VehicleManager vehicleManager;
 
     [Header("Limites ambientais")]
     public float sustainableLimit = 40f;
@@ -18,25 +17,37 @@ public class CO2Manager : MonoBehaviour
     private float totalCO2 = 0f;
     private float deliveryCO2 = 0f;
 
+    private string lastEnvironmentalResult = "";
+
     void Start()
     {
-        if (environmentalResultText != null)
+        UpdateCO2Text();
+    }
+
+    public float GetCO2PerCell()
+    {
+        if (vehicleManager != null)
         {
-            environmentalResultText.gameObject.SetActive(false);
+            return vehicleManager.GetCO2PerCell();
         }
 
-        UpdateCO2Text();
+        return 5f;
     }
 
     public void AddCO2()
     {
-        totalCO2 += co2PerCell;
-        deliveryCO2 += co2PerCell;
+        float generatedCO2 =
+            GetCO2PerCell();
+
+        totalCO2 += generatedCO2;
+        deliveryCO2 += generatedCO2;
 
         UpdateCO2Text();
 
         Debug.Log(
-            "CO2 da entrega: " +
+            "CO2 gerado nesta célula: " +
+            generatedCO2 +
+            " g | CO2 da entrega: " +
             deliveryCO2 +
             " g | CO2 total: " +
             totalCO2 +
@@ -47,11 +58,7 @@ public class CO2Manager : MonoBehaviour
     public void StartNewDelivery()
     {
         deliveryCO2 = 0f;
-
-        if (environmentalResultText != null)
-        {
-            environmentalResultText.gameObject.SetActive(false);
-        }
+        lastEnvironmentalResult = "";
 
         UpdateCO2Text();
 
@@ -64,9 +71,8 @@ public class CO2Manager : MonoBehaviour
     {
         if (deliveryCO2 <= sustainableLimit)
         {
-            ShowEnvironmentalResult(
-                "ENTREGA SUSTENTÁVEL"
-            );
+            lastEnvironmentalResult =
+                "ENTREGA SUSTENTÁVEL";
 
             Debug.Log(
                 "Entrega sustentável!"
@@ -77,9 +83,8 @@ public class CO2Manager : MonoBehaviour
 
         if (deliveryCO2 <= moderateLimit)
         {
-            ShowEnvironmentalResult(
-                "ENTREGA MODERADA"
-            );
+            lastEnvironmentalResult =
+                "ENTREGA MODERADA";
 
             Debug.Log(
                 "Entrega com impacto moderado."
@@ -88,32 +93,14 @@ public class CO2Manager : MonoBehaviour
             return 50;
         }
 
-        ShowEnvironmentalResult(
-            "ALTO IMPACTO AMBIENTAL"
-        );
+        lastEnvironmentalResult =
+            "ALTO IMPACTO AMBIENTAL";
 
         Debug.Log(
             "Entrega com alto impacto ambiental."
         );
 
         return 0;
-    }
-
-    void ShowEnvironmentalResult(
-        string message
-    )
-    {
-        if (environmentalResultText == null)
-        {
-            return;
-        }
-
-        environmentalResultText.text =
-            message;
-
-        environmentalResultText
-            .gameObject
-            .SetActive(true);
     }
 
     void UpdateCO2Text()
@@ -143,5 +130,10 @@ public class CO2Manager : MonoBehaviour
     public float GetDeliveryCO2()
     {
         return deliveryCO2;
+    }
+
+    public string GetEnvironmentalResult()
+    {
+        return lastEnvironmentalResult;
     }
 }

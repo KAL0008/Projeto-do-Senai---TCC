@@ -21,7 +21,8 @@ public class RouteInfoManager : MonoBehaviour
                 StartSelectedRoute
             );
 
-            startRouteButton.interactable = false;
+            startRouteButton.interactable =
+                false;
         }
 
         ClearRouteInfo();
@@ -29,7 +30,7 @@ public class RouteInfoManager : MonoBehaviour
 
     public void ShowRouteInfo(
         int distance,
-        int energyRequired,
+        int wearRequired,
         int congestionCount
     )
     {
@@ -40,8 +41,8 @@ public class RouteInfoManager : MonoBehaviour
                 "Distância: " +
                 distance +
                 " células\n" +
-                "Energia: " +
-                energyRequired +
+                "Desgaste: " +
+                wearRequired +
                 "%\n" +
                 "Congestionamentos: " +
                 congestionCount;
@@ -61,12 +62,12 @@ public class RouteInfoManager : MonoBehaviour
         SetButtonState(false);
     }
 
-    public void ShowInsufficientEnergy()
+    public void ShowInsufficientCondition()
     {
         if (routeInfoText != null)
         {
             routeInfoText.text +=
-                "\n\nENERGIA INSUFICIENTE";
+                "\n\nCONDIÇÃO INSUFICIENTE";
         }
 
         SetButtonState(false);

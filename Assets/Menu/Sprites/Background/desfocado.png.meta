@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: db8b77355977d4944a1a58ba6e3725d8
+guid: 902a9389a3c5cc543a4a0c975019404e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3424589977159370047
-    second: Background do Menu(2)_0
+      213: 6118848304493455345
+    second: desfocado_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Background do Menu(2)_0
+      name: desfocado_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1920
-        height: 1080
+        width: 1672
+        height: 941
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1ca7d0e5f896970d0800000000000000
-      internalID: -3424589977159370047
+      spriteID: 1f765d72d148ae450800000000000000
+      internalID: 6118848304493455345
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Background do Menu(2)_0: -3424589977159370047
+      desfocado_0: 6118848304493455345
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

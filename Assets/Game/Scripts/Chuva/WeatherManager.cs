@@ -5,6 +5,8 @@ public class WeatherManager : MonoBehaviour
 {
     [Header("Interface")]
     public TMP_Text weatherText;
+    public GameObject sunIcon;
+    public GameObject rainIcon;
 
     [Header("Chuva")]
     [Range(0f, 1f)]
@@ -17,50 +19,39 @@ public class WeatherManager : MonoBehaviour
 
     void Start()
     {
-        UpdateWeatherText();
+        UpdateWeatherInterface();
     }
 
     public void GenerateWeather()
     {
-        float randomValue =
-            Random.value;
-
-        isRaining =
-            randomValue < rainChance;
-
-        UpdateWeatherText();
+        isRaining = Random.value < rainChance;
+        UpdateWeatherInterface();
 
         if (isRaining)
         {
-            Debug.Log(
-                "EVENTO: Está chovendo! " +
-                "Os veículos ficarão mais lentos."
-            );
+            Debug.Log("EVENTO: Está chovendo! Os veículos ficarão mais lentos.");
         }
         else
         {
-            Debug.Log(
-                "Clima normal nesta entrega."
-            );
+            Debug.Log("Clima normal nesta entrega.");
         }
     }
 
-    void UpdateWeatherText()
+    void UpdateWeatherInterface()
     {
-        if (weatherText == null)
+        if (weatherText != null)
         {
-            return;
+            weatherText.text = "Tempo:";
         }
 
-        if (isRaining)
+        if (sunIcon != null)
         {
-            weatherText.text =
-                "Tempo: CHUVA";
+            sunIcon.SetActive(!isRaining);
         }
-        else
+
+        if (rainIcon != null)
         {
-            weatherText.text =
-                "Tempo: Normal";
+            rainIcon.SetActive(isRaining);
         }
     }
 
@@ -71,11 +62,6 @@ public class WeatherManager : MonoBehaviour
 
     public float GetSpeedMultiplier()
     {
-        if (isRaining)
-        {
-            return rainSpeedMultiplier;
-        }
-
-        return 1f;
+        return isRaining ? rainSpeedMultiplier : 1f;
     }
 }

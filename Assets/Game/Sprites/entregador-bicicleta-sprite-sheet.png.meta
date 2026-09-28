@@ -1,0 +1,420 @@
+fileFormatVersion: 2
+guid: fed23ff15002f3349a51c929356952ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1598144884874716939
+    second: entregador-bicicleta-sprite-sheet_0
+  - first:
+      213: 1433482359790596978
+    second: entregador-bicicleta-sprite-sheet_1
+  - first:
+      213: 6936393814112375824
+    second: entregador-bicicleta-sprite-sheet_2
+  - first:
+      213: 762472334384426574
+    second: entregador-bicicleta-sprite-sheet_3
+  - first:
+      213: -2678628137969192763
+    second: entregador-bicicleta-sprite-sheet_4
+  - first:
+      213: 6903613702570963578
+    second: entregador-bicicleta-sprite-sheet_5
+  - first:
+      213: 3193890527564708925
+    second: entregador-bicicleta-sprite-sheet_6
+  - first:
+      213: 8014901092223149550
+    second: entregador-bicicleta-sprite-sheet_7
+  - first:
+      213: 179008083894075897
+    second: entregador-bicicleta-sprite-sheet_8
+  - first:
+      213: 6488335489442966497
+    second: entregador-bicicleta-sprite-sheet_9
+  - first:
+      213: 981077631256770543
+    second: entregador-bicicleta-sprite-sheet_10
+  - first:
+      213: 4482935487794120856
+    second: entregador-bicicleta-sprite-sheet_11
+  - first:
+      213: 2661241078176639037
+    second: entregador-bicicleta-sprite-sheet_12
+  - first:
+      213: -2070229122261107785
+    second: entregador-bicicleta-sprite-sheet_13
+  - first:
+      213: -6987334632602293597
+    second: entregador-bicicleta-sprite-sheet_14
+  - first:
+      213: 222806750614890674
+    second: entregador-bicicleta-sprite-sheet_15
+  - first:
+      213: -7775025550153399830
+    second: entregador-bicicleta-sprite-sheet_16
+  - first:
+      213: -5817068729334834645
+    second: entregador-bicicleta-sprite-sheet_17
+  - first:
+      213: -8188354601663004147
+    second: entregador-bicicleta-sprite-sheet_18
+  - first:
+      213: 57095790611329446
+    second: entregador-bicicleta-sprite-sheet_19
+  - first:
+      213: 193626023450785161
+    second: entregador-bicicleta-sprite-sheet_20
+  - first:
+      213: 7908794449190181242
+    second: entregador-bicicleta-sprite-sheet_21
+  - first:
+      213: -6276102168359506582
+    second: entregador-bicicleta-sprite-sheet_22
+  - first:
+      213: 7475518082270408868
+    second: entregador-bicicleta-sprite-sheet_23
+  - first:
+      213: 7176435813279514677
+    second: entregador-bicicleta-sprite-sheet_24
+  - first:
+      213: 3057187396956007523
+    second: entregador-bicicleta-sprite-sheet_25
+  - first:
+      213: 3765787135393794861
+    second: entregador-bicicleta-sprite-sheet_26
+  - first:
+      213: 4332145008173812696
+    second: entregador-bicicleta-sprite-sheet_27
+  - first:
+      213: -3341451815116403710
+    second: entregador-bicicleta-sprite-sheet_28
+  - first:
+      213: -7990815991986115073
+    second: entregador-bicicleta-sprite-sheet_29
+  - first:
+      213: 3008086234791085739
+    second: entregador-bicicleta-sprite-sheet_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 755
+        width: 626
+        height: 660
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f85f6dc1bf32d9e0800000000000000
+      internalID: -1598144884874716939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 755
+        width: 623
+        height: 660
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77a13df2ffded9e46963f84fccfe396f
+      internalID: 1433482359790596978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 755
+        width: 623
+        height: 660
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e8d62acf8ee44845890ad953954cec1
+      internalID: 6936393814112375824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 62
+        width: 622
+        height: 642
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac072c4964cda964395e1c04ba24099d
+      internalID: 762472334384426574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 63
+        width: 618
+        height: 647
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e277d5f21e826ee44bd5a01cb6e713bd
+      internalID: -2678628137969192763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 64
+        width: 618
+        height: 638
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d08b5bba743bbe44fb8038341cc4e2f4
+      internalID: 6903613702570963578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 63
+        width: 616
+        height: 638
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c556e4ff5de9cd74ab61bbcafffdbd79
+      internalID: 3193890527564708925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entregador-bicicleta-sprite-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 755
+        width: 616
+        height: 660
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60c9d4c3bb7109044aae8fdbacde85c1
+      internalID: 8014901092223149550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 21237adfa8a8a9841a4ddfe7022ad4e8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      entregador-bicicleta-sprite-sheet_0: -1598144884874716939
+      entregador-bicicleta-sprite-sheet_1: 1433482359790596978
+      entregador-bicicleta-sprite-sheet_2: 6936393814112375824
+      entregador-bicicleta-sprite-sheet_3: 762472334384426574
+      entregador-bicicleta-sprite-sheet_4: -2678628137969192763
+      entregador-bicicleta-sprite-sheet_5: 6903613702570963578
+      entregador-bicicleta-sprite-sheet_6: 3193890527564708925
+      entregador-bicicleta-sprite-sheet_7: 8014901092223149550
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

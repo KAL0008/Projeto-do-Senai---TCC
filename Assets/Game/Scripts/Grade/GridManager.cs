@@ -5,11 +5,86 @@ using UnityEngine.UI;
 
 public class GridManager : MonoBehaviour
 {
-    public int columns = 25;
-    public int rows = 13;
+    [Header("Mapa por fase")]
+    private int faseAtual = 1;
+    public int FaseAtual => faseAtual;
+    public int columns { get; private set; } = 9;
+    public int rows { get; private set; } = 9;
+    private bool mapaInicializado;
+
+    // Chamar na entrada de uma fase, depois de reiniciar os gestores da partida.
+    // Este metodo nao conclui fases nem altera metas, dinheiro ou desbloqueios.
+    public void DefinirFase(int numeroDaFase)
+    {
+        if (numeroDaFase < 1 || numeroDaFase > 5)
+        {
+            Debug.LogError("A fase deve estar entre 1 e 5.");
+            return;
+        }
+        if (isMoving)
+        {
+            Debug.LogWarning("Aguarde o fim da rota antes de trocar de fase.");
+            return;
+        }
+        if (mapaInicializado && faseAtual == numeroDaFase) return;
+        faseAtual = numeroDaFase;
+        if (mapaInicializado)
+        {
+            LimparMapa();
+            InicializarMapa();
+        }
+    }
+
+    void ConfigurarDimensoes()
+    {
+        faseAtual = Mathf.Clamp(faseAtual, 1, 5);
+        int[] larguras = { 9, 13, 17, 21, 25 };
+        int[] alturas = { 9, 11, 15, 17, 21 };
+        columns = larguras[faseAtual - 1];
+        rows = alturas[faseAtual - 1];
+    }
+
+    void LimparMapa()
+    {
+        StopAllCoroutines();
+        ClearRouteHighlight();
+        selectedPath = null;
+        SetRouteButtonVisible(false);
+        selectedCell = null;
+        congestedCells.Clear();
+        blockedCells.Clear();
+        if (vehicle != null)
+        {
+            vehicle.SetActive(false);
+            Destroy(vehicle);
+        }
+        if (gridCells != null)
+        {
+            foreach (GridCell cell in gridCells)
+            {
+                if (cell == null) continue;
+                cell.gameObject.SetActive(false);
+                Destroy(cell.gameObject);
+            }
+        }
+        gridCells = null;
+        vehicle = null;
+        originCell = destinationCell = workshopCell = null;
+        distributionCenterCell = previousDestinationCell = null;
+        waitingForReturnToCenter = false;
+        isMoving = false;
+    }
 
     public GameObject cellPrefab;
     public Transform gridParent;
+
+    [Header("Area reservada ao mapa")]
+    public RectTransform mapArea;
+    [Min(0f)] public float mapPadding = 12f;
+    private RectTransform mapContent;
+    private Vector2 mapBoundsSize;
+    private Vector2 mapBoundsCenter;
+    private readonly Vector3[] mapCorners = new Vector3[4];
 
     [Header("Vehicle")]
     public GameObject vehiclePrefab;
@@ -21,10 +96,10 @@ public class GridManager : MonoBehaviour
     [Header("Congestion")]
     [Range(0.1f, 1f)]
     public float congestionSpeedMultiplier = 0.35f;
-    public int congestionAmount = 3;
+    // Quantidades automaticas por fase; nao dependem de valores antigos do Inspector.
+    public int congestionAmount => faseAtual == 5 ? 12 : 2 * faseAtual + 1;
 
-    [Header("Bloqueios")]
-    public int blockedAmount = 1;
+    public int blockedAmount => faseAtual;
 
     [Header("Pathfinding")]
     public int normalRoadCost = 1;
@@ -38,7 +113,22 @@ public class GridManager : MonoBehaviour
     public RouteInfoManager routeInfoManager;
     public WeatherManager weatherManager;
 
+    [Header("Interface da rota")]
+    public Button startRouteButton;
+
     public float cellSize = 70f;
+
+    void Awake()
+    {
+        SetRouteButtonVisible(false);
+    }
+
+    void SetRouteButtonVisible(bool visible)
+    {
+        if (startRouteButton != null)
+            startRouteButton.gameObject.SetActive(visible);
+    }
+
 
     private GridCell[,] gridCells;
 
@@ -70,15 +160,24 @@ public class GridManager : MonoBehaviour
 
     void Start()
     {
+        faseAtual = deliveryManager != null ? deliveryManager.FaseAtual : 1;
+        InicializarMapa();
+    }
+
+    void InicializarMapa()
+    {
+        ConfigurarDimensoes();
         CreateGrid();
         CreateRoads();
         CreateWorkshop();
         CreateDistributionCenter();
-        CreateFirstDelivery();
+        PrepareOrigin();
         CreateVehicle();
-
+        ConfigureMapFit();
         CreateRandomCongestion();
         CreateRandomBlocks();
+
+        if (costManager != null) costManager.StartNewDelivery();
 
         if (weatherManager != null)
         {
@@ -90,13 +189,70 @@ public class GridManager : MonoBehaviour
             routeInfoManager.ClearRouteInfo();
         }
 
-        if (costManager != null)
-        {
-            costManager.StartNewDelivery();
-        }
-
         UpdateWorkshopState();
         UpdateDistributionCenterState();
+        mapaInicializado = true;
+    }
+
+    // A escala visual nao altera distancias locais, rotas ou custo de movimento.
+    void ConfigureMapFit()
+    {
+        mapContent = null;
+        if (mapArea == null) return;
+
+        RectTransform content = gridParent as RectTransform;
+        if (content == null || content.parent != mapArea)
+        {
+            Debug.LogWarning("Coloque o Grid Parent diretamente dentro de Map Area.");
+            return;
+        }
+
+        mapContent = content;
+        mapContent.anchorMin = mapContent.anchorMax = new Vector2(0.5f, 0.5f);
+        mapContent.pivot = new Vector2(0.5f, 0.5f);
+        mapContent.sizeDelta = new Vector2(columns * cellSize, rows * cellSize);
+        mapContent.localScale = Vector3.one;
+        mapContent.localRotation = Quaternion.identity;
+        mapContent.anchoredPosition3D = Vector3.zero;
+
+        Vector2 minimum = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+        Vector2 maximum = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+        foreach (GridCell cell in gridCells)
+        {
+            RectTransform rect = cell.GetComponent<RectTransform>();
+            rect.GetWorldCorners(mapCorners);
+            foreach (Vector3 corner in mapCorners)
+            {
+                Vector2 point = mapContent.InverseTransformPoint(corner);
+                minimum = Vector2.Min(minimum, point);
+                maximum = Vector2.Max(maximum, point);
+            }
+        }
+
+        mapBoundsSize = maximum - minimum;
+        mapBoundsCenter = (minimum + maximum) * 0.5f;
+        FitMapToArea();
+    }
+
+    void LateUpdate()
+    {
+        // Recalcula tambem ao redimensionar a janela ou mudar a resolucao.
+        FitMapToArea();
+    }
+
+    void FitMapToArea()
+    {
+        if (mapArea == null || mapContent == null) return;
+        if (mapBoundsSize.x <= 0f || mapBoundsSize.y <= 0f) return;
+
+        float padding = Mathf.Max(0f, mapPadding);
+        float width = Mathf.Max(0f, mapArea.rect.width - 2f * padding);
+        float height = Mathf.Max(0f, mapArea.rect.height - 2f * padding);
+        float scale = Mathf.Min(1f,
+            Mathf.Min(width / mapBoundsSize.x, height / mapBoundsSize.y));
+
+        mapContent.localScale = new Vector3(scale, scale, 1f);
+        mapContent.anchoredPosition = -mapBoundsCenter * scale;
     }
 
     void CreateGrid()
@@ -150,88 +306,71 @@ public class GridManager : MonoBehaviour
 
     void CreateRoads()
     {
-        // Cria uma rua, pula duas linhas, cria outra rua.
-        // Como o mapa tem 13 linhas, isso gera ruas em:
-        // 0, 3, 6, 9 e 12.
-        for (int row = 0; row < rows; row += 3)
+        int centerRow = rows / 2;
+        int centerColumn = columns / 2;
+        // Preserva as ruas centrais e o contorno, sem duplicar ruas nas bordas.
+        // Entre duas ruas paralelas existem pelo menos duas celulas de quarteirao.
+        for (int row = 1; row < rows - 1; row++)
         {
-            for (int column = 0; column < columns; column++)
+            for (int column = 1; column < columns - 1; column++)
             {
-                gridCells[row, column].SetBaseType(
-                    GridCell.CellType.Road
-                );
+                bool horizontal = IsRoadLine(row, centerRow, rows);
+                bool vertical = IsRoadLine(column, centerColumn, columns);
+                if (horizontal || vertical)
+                    gridCells[row, column].SetBaseType(GridCell.CellType.Road);
             }
         }
+    }
 
-        // Cria uma rua, pula duas colunas, cria outra rua.
-        // Como o mapa tem 25 colunas, isso gera ruas em:
-        // 0, 3, 6, 9, 12, 15, 18, 21 e 24.
-        for (int column = 0; column < columns; column += 3)
-        {
-            for (int row = 0; row < rows; row++)
-            {
-                gridCells[row, column].SetBaseType(
-                    GridCell.CellType.Road
-                );
-            }
-        }
+    bool IsRoadLine(int index, int center, int size)
+    {
+        const int first = 1;
+        int last = size - 2;
+        if (index == first || index == last) return true;
+        return (index - center) % 3 == 0
+            && index - first >= 3
+            && last - index >= 3;
     }
 
     void CreateWorkshop()
     {
-        workshopCell =
-            gridCells[6, 6];
-
-        workshopCell.SetBaseType(
-            GridCell.CellType.Workshop
-        );
+        workshopCell = gridCells[rows / 2, columns / 2 - 3];
+        workshopCell.SetBaseType(GridCell.CellType.Workshop);
     }
 
     void CreateDistributionCenter()
     {
-        distributionCenterCell =
-            gridCells[6, 12];
-
-        distributionCenterCell.SetBaseType(
-            GridCell.CellType.DistributionCenter
-        );
-
-        CreateLockedMiniCenters();
+        distributionCenterCell = gridCells[rows / 2, columns / 2];
+        distributionCenterCell.SetBaseType(GridCell.CellType.DistributionCenter);
+        if (faseAtual > 1) CreateLockedMiniCenters();
     }
 
     void CreateLockedMiniCenters()
     {
         GridCell[] miniCenters =
         {
-            gridCells[3, 3],
-            gridCells[3, 21],
-            gridCells[9, 3],
-            gridCells[9, 21]
+            gridCells[1, 1],
+            gridCells[1, columns - 2],
+            gridCells[rows - 2, 1],
+            gridCells[rows - 2, columns - 2]
         };
-
         foreach (GridCell miniCenter in miniCenters)
-        {
-            miniCenter.SetBaseType(
-                GridCell.CellType.MiniCenterLocked
-            );
-        }
+            miniCenter.SetBaseType(GridCell.CellType.MiniCenterLocked);
     }
 
-    void CreateFirstDelivery()
+    void PrepareOrigin()
     {
-        originCell =
-            distributionCenterCell;
-
-        destinationCell =
-            gridCells[9, 18];
-
+        originCell = distributionCenterCell;
+        destinationCell = null;
         previousDestinationCell = null;
-
         originCell.RestoreBaseType();
+    }
 
-        destinationCell.SetTemporaryType(
-            GridCell.CellType.Destination
-        );
+    public bool IsAtDistributionCenter()
+    {
+        return mapaInicializado && !isMoving && distributionCenterCell != null
+            && vehicleRow == distributionCenterCell.row
+            && vehicleColumn == distributionCenterCell.column;
     }
 
     void CreateVehicle()
@@ -419,13 +558,9 @@ public class GridManager : MonoBehaviour
                     vehicleColumn
                 ];
 
-            List<GridCell> testPath =
-                FindPath(
-                    currentCell,
-                    destinationCell
-                );
-
-            if (testPath != null)
+            // Os bloqueios nao podem isolar ruas, a oficina ou o Centro,
+            // mesmo quando ainda nao existe um destino de entrega.
+            if (AreWalkableCellsConnected(currentCell))
             {
                 blockedCells.Add(
                     candidate
@@ -442,6 +577,31 @@ public class GridManager : MonoBehaviour
         }
 
         RestoreSpecialVisuals();
+    }
+
+    bool AreWalkableCellsConnected(GridCell start)
+    {
+        if (start == null || !IsWalkable(start)) return false;
+        HashSet<GridCell> visited = new HashSet<GridCell>();
+        Queue<GridCell> pending = new Queue<GridCell>();
+        visited.Add(start);
+        pending.Enqueue(start);
+
+        while (pending.Count > 0)
+        {
+            GridCell current = pending.Dequeue();
+            foreach (GridCell neighbour in GetNeighbours(current))
+            {
+                if (visited.Add(neighbour)) pending.Enqueue(neighbour);
+            }
+        }
+
+        foreach (GridCell cell in gridCells)
+        {
+            if (cell != null && IsWalkable(cell) && !visited.Contains(cell))
+                return false;
+        }
+        return true;
     }
 
     List<GridCell> GetAvailableBlockCells()
@@ -646,31 +806,20 @@ public class GridManager : MonoBehaviour
 
         if (
             deliveryManager != null &&
-            deliveryManager.IsGameFinished()
+            (!deliveryManager.HasPhaseStarted() || deliveryManager.IsPhaseCompleted())
         )
         {
             return;
         }
 
-        if (
-            waitingForReturnToCenter &&
-            cell != distributionCenterCell
-        )
+        if (cell == null || !IsWalkable(cell))
         {
-            return;
-        }
-
-        if (
-            deliveryManager != null &&
-            deliveryManager.IsDeliveryCompleted() &&
-            !waitingForReturnToCenter
-        )
-        {
-            return;
-        }
-
-        if (!IsWalkable(cell))
-        {
+            selectedPath = null;
+            SetRouteButtonVisible(false);
+            ClearRouteHighlight();
+            if (selectedCell != null) selectedCell.Deselect();
+            selectedCell = null;
+            if (routeInfoManager != null) routeInfoManager.ClearRouteInfo();
             return;
         }
 
@@ -689,6 +838,7 @@ public class GridManager : MonoBehaviour
         if (path == null)
         {
             selectedPath = null;
+            SetRouteButtonVisible(false);
 
             ClearRouteHighlight();
 
@@ -703,6 +853,7 @@ public class GridManager : MonoBehaviour
         if (path.Count == 0)
         {
             selectedPath = null;
+            SetRouteButtonVisible(false);
 
             ClearRouteHighlight();
 
@@ -721,6 +872,7 @@ public class GridManager : MonoBehaviour
 
         selectedCell = cell;
         selectedPath = path;
+        SetRouteButtonVisible(true);
 
         ShowRouteInformation(
             selectedPath
@@ -776,7 +928,7 @@ public class GridManager : MonoBehaviour
 
         if (
             deliveryManager != null &&
-            deliveryManager.IsGameFinished()
+            (!deliveryManager.HasPhaseStarted() || deliveryManager.IsPhaseCompleted())
         )
         {
             return;
@@ -813,6 +965,7 @@ public class GridManager : MonoBehaviour
             );
 
         selectedPath = null;
+        SetRouteButtonVisible(false);
 
         ClearRouteHighlight();
 
@@ -1306,6 +1459,9 @@ public class GridManager : MonoBehaviour
 
     void CheckDelivery()
     {
+        if (destinationCell == null || deliveryManager == null
+            || !deliveryManager.HasActiveDelivery()) return;
+
         if (
             vehicleRow !=
                 destinationCell.row ||
@@ -1327,10 +1483,11 @@ public class GridManager : MonoBehaviour
 
             if (
                 deliveryManager
-                    .IsGameFinished()
+                    .IsPhaseCompleted()
             )
             {
                 selectedPath = null;
+                SetRouteButtonVisible(false);
 
                 ClearRouteHighlight();
 
@@ -1351,6 +1508,7 @@ public class GridManager : MonoBehaviour
 
         waitingForReturnToCenter = true;
         selectedPath = null;
+        SetRouteButtonVisible(false);
         ClearRouteHighlight();
 
         if (routeInfoManager != null)
@@ -1378,28 +1536,17 @@ public class GridManager : MonoBehaviour
 
         waitingForReturnToCenter = false;
 
-        StartCoroutine(
-            PrepareNextDelivery()
-        );
+        selectedPath = null;
+        SetRouteButtonVisible(false);
+        ClearRouteHighlight();
+        if (routeInfoManager != null) routeInfoManager.ClearRouteInfo();
+        Debug.Log("No Centro. Clique em Pegar pedido para iniciar outra entrega.");
     }
 
-    IEnumerator PrepareNextDelivery()
+    public bool TryPrepareOrder()
     {
-        if (
-            deliveryManager != null &&
-            deliveryManager.IsGameFinished()
-        )
-        {
-            yield break;
-        }
-
-        if (
-            deliveryManager != null &&
-            deliveryManager.IsGameFinished()
-        )
-        {
-            yield break;
-        }
+        if (!IsAtDistributionCenter() || deliveryManager == null
+            || !deliveryManager.CanTakeOrder()) return false;
 
         GridCell completedDestination =
             destinationCell;
@@ -1423,6 +1570,7 @@ public class GridManager : MonoBehaviour
         ClearCongestion();
 
         ChooseRandomDestination();
+        if (destinationCell == null) return false;
 
         CreateRandomCongestion();
         CreateRandomBlocks();
@@ -1444,6 +1592,7 @@ public class GridManager : MonoBehaviour
         }
 
         selectedPath = null;
+        SetRouteButtonVisible(false);
 
         ClearRouteHighlight();
 
@@ -1462,9 +1611,7 @@ public class GridManager : MonoBehaviour
         UpdateWorkshopState();
         UpdateDistributionCenterState();
 
-        if (deliveryManager != null)
-        {
-            deliveryManager.StartDelivery();
-        }
+        waitingForReturnToCenter = false;
+        return true;
     }
 }

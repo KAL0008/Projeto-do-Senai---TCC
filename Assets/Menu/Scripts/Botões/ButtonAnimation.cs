@@ -3,8 +3,7 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 /// <summary>
-/// Versão simples do hover do menu: só move o botão no eixo X e troca a cor do texto.
-/// Coloque este script no mesmo objeto que tem o RectTransform a ser movido.
+/// Move o conteúdo no eixo X e troca a cor do texto ao passar o mouse.
 /// </summary>
 public class ButtonAnimation : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -13,8 +12,8 @@ public class ButtonAnimation : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] private RectTransform content;
 
     [Header("Cores do texto")]
-    [SerializeField] private Color normalColor = UrbanLinkPalette.TextMid;
-    [SerializeField] private Color hoverColor = UrbanLinkPalette.TextHi;
+    [SerializeField] private Color normalColor = new Color32(249, 251, 254, 255);
+    [SerializeField] private Color hoverColor = new Color32(254, 249, 240, 255);
 
     [Header("Movimento")]
     [SerializeField] private float hoverOffsetX = 4f;
@@ -46,6 +45,11 @@ public class ButtonAnimation : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private void Update()
     {
         Vector2 target = _hovering ? _hoverPos : _restPos;
-        content.anchoredPosition = Vector2.Lerp(content.anchoredPosition, target, Time.deltaTime * transitionSpeed);
+
+        content.anchoredPosition = Vector2.Lerp(
+            content.anchoredPosition,
+            target,
+            Time.deltaTime * transitionSpeed
+        );
     }
 }

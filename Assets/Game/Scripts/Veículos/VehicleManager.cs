@@ -20,15 +20,21 @@ public class VehicleManager : MonoBehaviour
 
     public TMP_Text electricVanButtonText;
 
+    [Header("Ficha do veiculo")]
+    public GameObject vehicleDetailsPanel;
+    public TMP_Text vehicleDetailsText;
+    public Button vehicleActionButton;
+    public TMP_Text vehicleActionButtonText;
+    private VehicleType previewVehicle;
+    private bool hasVehiclePreview;
+
     [Header("Managers")]
     public MoneyManager moneyManager;
     public MaintenanceManager maintenanceManager;
     public InvestmentManager investmentManager;
 
-    [Header("Sprites")]
-    public Sprite bicycleSprite;
-    public Sprite vanSprite;
-    public Sprite electricVanSprite;
+    [Header("Visual no mapa")]
+    [Range(0.5f, 1f)] public float vehicleVisualScale = 0.85f;
 
     [Header("Veículo atual")]
     public VehicleType currentVehicle =
@@ -57,6 +63,7 @@ public class VehicleManager : MonoBehaviour
 
     private GridManager gridManager;
     private Image vehicleImage;
+    private VehicleArtwork vehicleArtwork;
 
     void Start()
     {
@@ -91,8 +98,12 @@ public class VehicleManager : MonoBehaviour
             );
         }
 
+        if (vehicleDetailsPanel != null) vehicleDetailsPanel.SetActive(false);
+        if (vehicleActionButton != null)
+            vehicleActionButton.onClick.AddListener(ConfirmVehicleChoice);
+
         UpdateVehicleText();
-        UpdateVehicleSprite();
+        UpdateVehicleVisual();
         UpdateVehicleSelectionVisibility();
         UpdateButtons();
         UpdateElectricVanButtonText();
@@ -110,15 +121,19 @@ public class VehicleManager : MonoBehaviour
         vehicleImage =
             newVehicleImage;
 
-        UpdateVehicleSprite();
+        UpdateVehicleVisual();
     }
 
     public void SetAtDistributionCenter(
         bool value
     )
     {
-        isAtDistributionCenter =
-            value;
+        isAtDistributionCenter = value;
+        if (!value)
+        {
+            hasVehiclePreview = false;
+            if (vehicleDetailsPanel != null) vehicleDetailsPanel.SetActive(false);
+        }
 
         UpdateVehicleSelectionVisibility();
         UpdateButtons();
@@ -131,48 +146,73 @@ public class VehicleManager : MonoBehaviour
         UpdateElectricVanButtonText();
     }
 
-    public void SelectBicycle()
+    // Os botoes da lista abrem a ficha; a compra/troca exige o botao da ficha.
+    public void SelectBicycle() { PreviewVehicle(VehicleType.Bicycle); }
+    public void SelectVan() { PreviewVehicle(VehicleType.Van); }
+    public void ElectricVanButtonPressed() { PreviewVehicle(VehicleType.ElectricVan); }
+
+    void PreviewVehicle(VehicleType type)
     {
-        SelectVehicle(
-            VehicleType.Bicycle
-        );
+        if (!isAtDistributionCenter || (gridManager != null && gridManager.IsMoving())) return;
+        previewVehicle = type;
+        hasVehiclePreview = true;
+        if (vehicleDetailsPanel != null) vehicleDetailsPanel.SetActive(true);
+        RefreshVehicleDetails();
     }
 
-    public void SelectVan()
+    public void ConfirmVehicleChoice()
     {
-        SelectVehicle(
-            VehicleType.Van
-        );
-    }
-
-    public void ElectricVanButtonPressed()
-    {
-        if (
-            gridManager != null &&
-            gridManager.IsMoving()
-        )
-        {
-            return;
-        }
-
-        if (!electricVanUnlocked)
-        {
-            if (!isAtDistributionCenter)
-            {
-                Debug.Log(
-                    "Vá ao Centro de Distribuição para comprar a Van Elétrica."
-                );
-
-                return;
-            }
-
+        if (!hasVehiclePreview || !isAtDistributionCenter
+            || (gridManager != null && gridManager.IsMoving())) return;
+        if (previewVehicle == VehicleType.ElectricVan && !electricVanUnlocked)
             BuyElectricVan();
-            return;
-        }
+        else if (previewVehicle != currentVehicle)
+            SelectVehicle(previewVehicle);
+        RefreshVehicleDetails();
+    }
 
-        SelectVehicle(
-            VehicleType.ElectricVan
-        );
+    void RefreshVehicleDetails()
+    {
+        if (!hasVehiclePreview) return;
+        bool bicycle = previewVehicle == VehicleType.Bicycle;
+        bool electric = previewVehicle == VehicleType.ElectricVan;
+        string name = bicycle ? "BICICLETA" : electric ? "VAN ELETRICA" : "VAN";
+        float speed = bicycle ? bicycleSpeed : electric ? electricVanSpeed : vanSpeed;
+        float co2 = bicycle ? bicycleCO2 : electric ? electricVanCO2 : vanCO2;
+        float cost = bicycle ? bicycleCost : electric ? electricVanCost : vanCost;
+        float cellDistance = gridManager != null ? gridManager.cellSize : 70f;
+        float cellsPerSecond = speed / Mathf.Max(.01f, cellDistance);
+        bool locked = electric && !electricVanUnlocked;
+        bool active = !locked && currentVehicle == previewVehicle;
+        bool affordable = moneyManager != null && moneyManager.HasEnoughMoney(electricVanPurchasePrice);
+        string status = locked ? "Compra: R$ " + electricVanPurchasePrice.ToString("0.00")
+            : active ? "" : "Disponivel";
+        if (locked && !affordable) status += "\nSaldo insuficiente";
+        if (vehicleDetailsText != null)
+        {
+            vehicleDetailsText.text = name + (active ? " (Em uso)" : "")
+                + "\n\nVelocidade base: " + cellsPerSecond.ToString("0.0") + " celulas/s"
+                + "\nEmissao de CO2: " + co2.ToString("0.##") + " g/celula"
+                + "\nCusto: R$ " + cost.ToString("0.00") + "/celula"
+                + (string.IsNullOrEmpty(status) ? "" : "\n\n" + status)
+                + "\n\nChuva e transito podem reduzir a velocidade.";
+        }
+        if (vehicleActionButtonText != null)
+            vehicleActionButtonText.text = locked ? "Comprar e usar" : "Usar veiculo";
+        if (vehicleActionButton != null)
+        {
+            vehicleActionButton.gameObject.SetActive(!active);
+            vehicleActionButton.interactable = isAtDistributionCenter && !active
+                && (!locked || affordable) && (gridManager == null || !gridManager.IsMoving());
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (bicycleButton != null) bicycleButton.onClick.RemoveListener(SelectBicycle);
+        if (vanButton != null) vanButton.onClick.RemoveListener(SelectVan);
+        if (electricVanButton != null) electricVanButton.onClick.RemoveListener(ElectricVanButtonPressed);
+        if (vehicleActionButton != null) vehicleActionButton.onClick.RemoveListener(ConfirmVehicleChoice);
     }
 
     void BuyElectricVan()
@@ -272,7 +312,7 @@ public class VehicleManager : MonoBehaviour
             newVehicle;
 
         UpdateVehicleText();
-        UpdateVehicleSprite();
+        UpdateVehicleVisual();
         UpdateButtons();
 
         if (maintenanceManager != null)
@@ -291,47 +331,44 @@ public class VehicleManager : MonoBehaviour
         );
     }
 
-    void UpdateVehicleSprite()
+    void UpdateVehicleVisual()
     {
-        if (vehicleImage == null)
+        if (vehicleImage == null) return;
+        if (gridManager == null) gridManager = FindFirstObjectByType<GridManager>();
+        vehicleImage.sprite = null;
+        vehicleImage.color = Color.clear;
+        vehicleImage.raycastTarget = false;
+
+        RectTransform root = vehicleImage.rectTransform;
+        root.anchorMin = root.anchorMax = new Vector2(.5f, .5f);
+        root.pivot = new Vector2(.5f, .5f);
+        root.localScale = Vector3.one;
+        root.localRotation = Quaternion.identity;
+        float size = gridManager != null ? gridManager.cellSize : 70f;
+        root.sizeDelta = Vector2.one * size * Mathf.Clamp(vehicleVisualScale, .5f, 1f);
+
+        vehicleArtwork = vehicleImage.GetComponentInChildren<VehicleArtwork>(true);
+        if (vehicleArtwork == null)
         {
-            return;
+            GameObject visual = new GameObject("VisualVeiculo", typeof(RectTransform),
+                typeof(CanvasRenderer), typeof(VehicleArtwork));
+            visual.transform.SetParent(root, false);
+            RectTransform rect = visual.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            rect.pivot = new Vector2(.5f, .5f);
+            vehicleArtwork = visual.GetComponent<VehicleArtwork>();
         }
+        vehicleArtwork.SetVehicle(currentVehicle);
+    }
 
-        switch (currentVehicle)
-        {
-            case VehicleType.Bicycle:
-
-                if (bicycleSprite != null)
-                {
-                    vehicleImage.sprite =
-                        bicycleSprite;
-                }
-
-                break;
-
-            case VehicleType.Van:
-
-                if (vanSprite != null)
-                {
-                    vehicleImage.sprite =
-                        vanSprite;
-                }
-
-                break;
-
-            case VehicleType.ElectricVan:
-
-                if (electricVanSprite != null)
-                {
-                    vehicleImage.sprite =
-                        electricVanSprite;
-                }
-
-                break;
-        }
-
-        vehicleImage.SetNativeSize();
+    // Gira apenas o desenho; a posicao segue sendo controlada pelo GridManager.
+    public void FaceDirection(Vector2 direction)
+    {
+        if (vehicleArtwork == null || direction.sqrMagnitude < .0001f) return;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+        vehicleArtwork.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
     }
 
     void UpdateVehicleSelectionVisibility()
@@ -360,85 +397,16 @@ public class VehicleManager : MonoBehaviour
 
     void UpdateButtons()
     {
-        if (bicycleButton != null)
-        {
-            bicycleButton.interactable =
-                currentVehicle !=
-                VehicleType.Bicycle;
-        }
-
-        if (vanButton != null)
-        {
-            vanButton.interactable =
-                currentVehicle !=
-                VehicleType.Van;
-        }
-
-        if (electricVanButton != null)
-        {
-            if (electricVanUnlocked)
-            {
-                electricVanButton.interactable =
-                    currentVehicle !=
-                    VehicleType.ElectricVan;
-            }
-            else
-            {
-                bool hasEnoughMoney =
-                    moneyManager != null &&
-                    moneyManager.HasEnoughMoney(
-                        electricVanPurchasePrice
-                    );
-
-                electricVanButton.interactable =
-                    isAtDistributionCenter &&
-                    hasEnoughMoney;
-            }
-        }
+        bool canInspect = isAtDistributionCenter && (gridManager == null || !gridManager.IsMoving());
+        if (bicycleButton != null) bicycleButton.interactable = canInspect;
+        if (vanButton != null) vanButton.interactable = canInspect;
+        if (electricVanButton != null) electricVanButton.interactable = canInspect;
+        RefreshVehicleDetails();
     }
 
     void UpdateElectricVanButtonText()
     {
-        if (electricVanButtonText == null)
-        {
-            return;
-        }
-
-        if (electricVanUnlocked)
-        {
-            electricVanButtonText.text =
-                "Van Elétrica";
-
-            return;
-        }
-
-        if (!isAtDistributionCenter)
-        {
-            electricVanButtonText.text =
-                "Van Elétrica\nVÁ AO CENTRO";
-
-            return;
-        }
-
-        bool hasEnoughMoney =
-            moneyManager != null &&
-            moneyManager.HasEnoughMoney(
-                electricVanPurchasePrice
-            );
-
-        if (hasEnoughMoney)
-        {
-            electricVanButtonText.text =
-                "Van Elétrica\nR$ " +
-                electricVanPurchasePrice.ToString("0");
-        }
-        else
-        {
-            electricVanButtonText.text =
-                "Van Elétrica\nR$ " +
-                electricVanPurchasePrice.ToString("0") +
-                "\nSALDO INSUFICIENTE";
-        }
+        if (electricVanButtonText != null) electricVanButtonText.text = "Van Eletrica";
     }
 
     public float GetSpeed()

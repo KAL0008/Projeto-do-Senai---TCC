@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 76614069}
   - component: {fileID: 76614068}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoVoltar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -969,7 +969,7 @@ GameObject:
   - component: {fileID: 675731695}
   - component: {fileID: 675731694}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoFase4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1446,7 +1446,7 @@ GameObject:
   - component: {fileID: 1237769917}
   - component: {fileID: 1237769916}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoFase5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1698,7 +1698,7 @@ GameObject:
   - component: {fileID: 1665836604}
   - component: {fileID: 1665836603}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoFase3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1987,7 +1987,7 @@ GameObject:
   - component: {fileID: 1830412435}
   - component: {fileID: 1830412434}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoFase2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2509,7 +2509,7 @@ GameObject:
   - component: {fileID: 1941620394}
   - component: {fileID: 1941620393}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoFase1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -69,8 +69,8 @@ public class GridManager : MonoBehaviour
         }
         gridCells = null;
         vehicle = null;
-        originCell = destinationCell = workshopCell = null;
-        distributionCenterCell = previousDestinationCell = null;
+        originCell = workshopCell = distributionCenterCell = null;
+        deliveryDestinations.Clear();
         waitingForReturnToCenter = false;
         isMoving = false;
     }
@@ -134,10 +134,10 @@ public class GridManager : MonoBehaviour
 
     private GridCell selectedCell;
     private GridCell originCell;
-    private GridCell destinationCell;
+    private readonly List<GridCell> deliveryDestinations = new List<GridCell>();
+    public int PendingOrderCount => deliveryDestinations.Count;
     private GridCell workshopCell;
     private GridCell distributionCenterCell;
-    private GridCell previousDestinationCell;
 
     private GameObject vehicle;
 
@@ -169,6 +169,7 @@ public class GridManager : MonoBehaviour
         ConfigurarDimensoes();
         CreateGrid();
         CreateRoads();
+        ConfigureRoadVisuals();
         CreateWorkshop();
         CreateDistributionCenter();
         PrepareOrigin();
@@ -332,6 +333,25 @@ public class GridManager : MonoBehaviour
             && last - index >= 3;
     }
 
+    void ConfigureRoadVisuals()
+    {
+        for (int r = 0; r < rows; r++)
+        {
+            for (int c = 0; c < columns; c++)
+            {
+                gridCells[r, c].ConfigureRoadVisual(
+                    IsRoadPosition(r + 1, c), IsRoadPosition(r, c + 1),
+                    IsRoadPosition(r - 1, c), IsRoadPosition(r, c - 1));
+            }
+        }
+    }
+
+    bool IsRoadPosition(int r, int c)
+    {
+        return r >= 0 && r < rows && c >= 0 && c < columns
+            && gridCells[r, c].baseCellType == GridCell.CellType.Road;
+    }
+
     void CreateWorkshop()
     {
         workshopCell = gridCells[rows / 2, columns / 2 - 3];
@@ -361,8 +381,7 @@ public class GridManager : MonoBehaviour
     void PrepareOrigin()
     {
         originCell = distributionCenterCell;
-        destinationCell = null;
-        previousDestinationCell = null;
+        deliveryDestinations.Clear();
         originCell.RestoreBaseType();
     }
 
@@ -455,7 +474,7 @@ public class GridManager : MonoBehaviour
                     continue;
                 }
 
-                if (cell == destinationCell)
+                if (deliveryDestinations.Contains(cell))
                 {
                     continue;
                 }
@@ -636,7 +655,7 @@ public class GridManager : MonoBehaviour
                     continue;
                 }
 
-                if (cell == destinationCell)
+                if (deliveryDestinations.Contains(cell))
                 {
                     continue;
                 }
@@ -669,103 +688,36 @@ public class GridManager : MonoBehaviour
 
     void RestoreSpecialVisuals()
     {
-        if (originCell != null)
-        {
-            originCell.SetTemporaryType(
-                GridCell.CellType.Origin
-            );
-        }
-
-        if (destinationCell != null)
-        {
-            destinationCell.SetTemporaryType(
-                GridCell.CellType.Destination
-            );
-        }
+        if (originCell != null) originCell.RestoreBaseType();
+        foreach (GridCell destination in deliveryDestinations)
+            if (destination != null) destination.SetTemporaryType(GridCell.CellType.Destination);
     }
 
-    void ChooseRandomDestination()
+    void ChooseRandomDestinations(int requested)
     {
-        GridCell currentCell =
-            gridCells[
-                vehicleRow,
-                vehicleColumn
-            ];
-
-        List<GridCell> possibleDestinations =
-            new List<GridCell>();
-
-        for (int row = 0; row < rows; row++)
+        GridCell current = gridCells[vehicleRow, vehicleColumn];
+        // Uma busca de conectividade atende todos os destinos de uma retirada.
+        HashSet<GridCell> reachable = new HashSet<GridCell>();
+        Queue<GridCell> pending = new Queue<GridCell>();
+        reachable.Add(current);
+        pending.Enqueue(current);
+        while (pending.Count > 0)
         {
-            for (
-                int column = 0;
-                column < columns;
-                column++
-            )
-            {
-                GridCell cell =
-                    gridCells[row, column];
-
-                if (
-                    cell.baseCellType !=
-                    GridCell.CellType.Road
-                )
-                {
-                    continue;
-                }
-
-                if (cell == currentCell)
-                {
-                    continue;
-                }
-
-                if (
-                    cell ==
-                    previousDestinationCell
-                )
-                {
-                    continue;
-                }
-
-                List<GridCell> testPath =
-                    FindPath(
-                        currentCell,
-                        cell
-                    );
-
-                if (
-                    testPath != null &&
-                    testPath.Count > 0
-                )
-                {
-                    possibleDestinations.Add(
-                        cell
-                    );
-                }
-            }
+            foreach (GridCell neighbour in GetNeighbours(pending.Dequeue()))
+                if (reachable.Add(neighbour)) pending.Enqueue(neighbour);
         }
+        List<GridCell> candidates = new List<GridCell>();
+        foreach (GridCell cell in gridCells)
+            if (cell != current && cell.baseCellType == GridCell.CellType.Road && reachable.Contains(cell))
+                candidates.Add(cell);
 
-        if (
-            possibleDestinations.Count == 0
-        )
+        int amount = Mathf.Min(Mathf.Clamp(requested, 1, 5), candidates.Count);
+        for (int i = 0; i < amount; i++)
         {
-            Debug.LogError(
-                "Nenhum destino válido foi encontrado."
-            );
-
-            return;
+            int index = Random.Range(0, candidates.Count);
+            deliveryDestinations.Add(candidates[index]);
+            candidates.RemoveAt(index);
         }
-
-        int randomIndex =
-            Random.Range(
-                0,
-                possibleDestinations.Count
-            );
-
-        destinationCell =
-            possibleDestinations[
-                randomIndex
-            ];
     }
 
     public bool IsMoving()
@@ -988,21 +940,20 @@ public class GridManager : MonoBehaviour
         );
     }
 
-    void ShowRouteHighlight(
-        List<GridCell> path
-    )
+    void ShowRouteHighlight(List<GridCell> path)
     {
         ClearRouteHighlight();
+        if (path == null || path.Count == 0) return;
 
-        foreach (
-            GridCell cell in path
-        )
+        GridCell start = gridCells[vehicleRow, vehicleColumn];
+        start.HighlightRoute(null, path[0]);
+        highlightedPath.Add(start);
+        for (int i = 0; i < path.Count; i++)
         {
-            cell.HighlightRoute();
-
-            highlightedPath.Add(
-                cell
-            );
+            GridCell previous = i == 0 ? start : path[i - 1];
+            GridCell next = i + 1 < path.Count ? path[i + 1] : null;
+            path[i].HighlightRoute(previous, next);
+            highlightedPath.Add(path[i]);
         }
     }
 
@@ -1320,6 +1271,10 @@ public class GridManager : MonoBehaviour
             {
                 costManager.AddMovementCost();
             }
+
+            bool delivered = CheckDelivery();
+            // A ultima entrega encerra a rota nesse endereco.
+            if (delivered && !deliveryManager.HasActiveDelivery()) break;
         }
 
         isMoving = false;
@@ -1413,6 +1368,9 @@ public class GridManager : MonoBehaviour
         Vector2 targetPosition =
             cellRect.anchoredPosition;
 
+        if (vehicleManager != null)
+            vehicleManager.FaceDirection(targetPosition - vehicleRect.anchoredPosition);
+
         float currentSpeed =
             fallbackMoveSpeed;
 
@@ -1457,68 +1415,15 @@ public class GridManager : MonoBehaviour
             targetPosition;
     }
 
-    void CheckDelivery()
+    bool CheckDelivery()
     {
-        if (destinationCell == null || deliveryManager == null
-            || !deliveryManager.HasActiveDelivery()) return;
-
-        if (
-            vehicleRow !=
-                destinationCell.row ||
-            vehicleColumn !=
-                destinationCell.column
-        )
-        {
-            return;
-        }
-
-        if (destinationCell != null)
-        {
-            destinationCell.RestoreBaseType();
-        }
-
-        if (deliveryManager != null)
-        {
-            deliveryManager.CompleteDelivery();
-
-            if (
-                deliveryManager
-                    .IsPhaseCompleted()
-            )
-            {
-                selectedPath = null;
-                SetRouteButtonVisible(false);
-
-                ClearRouteHighlight();
-
-                if (routeInfoManager != null)
-                {
-                    routeInfoManager
-                        .ClearRouteInfo();
-                }
-
-                return;
-            }
-
-            StartCoroutine(
-                deliveryManager
-                    .WaitForNextDelivery()
-            );
-        }
-
-        waitingForReturnToCenter = true;
-        selectedPath = null;
-        SetRouteButtonVisible(false);
-        ClearRouteHighlight();
-
-        if (routeInfoManager != null)
-        {
-            routeInfoManager.ClearRouteInfo();
-        }
-
-        Debug.Log(
-            "Entrega concluída. Retorne ao Centro de Distribuição para iniciar o próximo pedido."
-        );
+        if (deliveryManager == null || !deliveryManager.HasActiveDelivery()) return false;
+        GridCell current = gridCells[vehicleRow, vehicleColumn];
+        if (!deliveryDestinations.Remove(current)) return false;
+        current.RestoreBaseType();
+        deliveryManager.CompleteDelivery();
+        waitingForReturnToCenter = !deliveryManager.HasActiveDelivery();
+        return true;
     }
 
     void CheckReturnToCenter()
@@ -1543,74 +1448,36 @@ public class GridManager : MonoBehaviour
         Debug.Log("No Centro. Clique em Pegar pedido para iniciar outra entrega.");
     }
 
-    public bool TryPrepareOrder()
+    public bool TryPrepareOrder(int requestedOrders = 1)
     {
         if (!IsAtDistributionCenter() || deliveryManager == null
-            || !deliveryManager.CanTakeOrder()) return false;
+            || !deliveryManager.CanTakeOrder() || deliveryDestinations.Count > 0) return false;
 
-        GridCell completedDestination =
-            destinationCell;
-
+        originCell = distributionCenterCell;
         originCell.RestoreBaseType();
-
-        if (destinationCell != null)
-        {
-            destinationCell.RestoreBaseType();
-        }
-
-        previousDestinationCell =
-            completedDestination;
-
-        destinationCell = null;
-
-        originCell =
-            distributionCenterCell;
-
         ClearBlocks();
         ClearCongestion();
-
-        ChooseRandomDestination();
-        if (destinationCell == null) return false;
-
+        ChooseRandomDestinations(requestedOrders);
+        if (deliveryDestinations.Count == 0)
+        {
+            CreateRandomCongestion();
+            CreateRandomBlocks();
+            Debug.LogWarning("Nenhum endereco acessivel para receber pedidos.");
+            return false;
+        }
+        // Todos os destinos sao protegidos contra bloqueios e congestionamentos.
         CreateRandomCongestion();
         CreateRandomBlocks();
-
-        originCell.RestoreBaseType();
-
-        destinationCell.SetTemporaryType(
-            GridCell.CellType.Destination
-        );
-
-        if (weatherManager != null)
-        {
-            weatherManager.GenerateWeather();
-        }
-
-        if (costManager != null)
-        {
-            costManager.StartNewDelivery();
-        }
-
+        RestoreSpecialVisuals();
+        if (weatherManager != null) weatherManager.GenerateWeather();
+        if (costManager != null) costManager.StartNewDelivery();
         selectedPath = null;
         SetRouteButtonVisible(false);
-
         ClearRouteHighlight();
-
-        if (vehicle != null)
-        {
-            vehicle.transform
-                .SetAsLastSibling();
-        }
-
-        if (routeInfoManager != null)
-        {
-            routeInfoManager
-                .ClearRouteInfo();
-        }
-
+        if (vehicle != null) vehicle.transform.SetAsLastSibling();
+        if (routeInfoManager != null) routeInfoManager.ClearRouteInfo();
         UpdateWorkshopState();
         UpdateDistributionCenterState();
-
         waitingForReturnToCenter = false;
         return true;
     }

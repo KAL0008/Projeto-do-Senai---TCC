@@ -12,13 +12,9 @@ public class VehicleManager : MonoBehaviour
     }
 
     [Header("Interface")]
-    public TMP_Text vehicleText;
-
     public Button bicycleButton;
     public Button vanButton;
     public Button electricVanButton;
-
-    public TMP_Text electricVanButtonText;
 
     [Header("Ficha do veiculo")]
     public GameObject vehicleDetailsPanel;
@@ -28,9 +24,36 @@ public class VehicleManager : MonoBehaviour
     private VehicleType previewVehicle;
     private bool hasVehiclePreview;
 
+    public bool TryGetPreviewVehicle(out VehicleType type)
+    {
+        type = previewVehicle;
+        return hasVehiclePreview;
+    }
+
+    public bool IsViewingCurrentVehicle()
+    {
+        return hasVehiclePreview && previewVehicle == currentVehicle;
+    }
+
+    // Textos definidos no codigo; nao aparecem no Inspector.
+    private const string bicycleName = "Bicicleta";
+    private const string vanName = "Van";
+    private const string electricVanName = "Van Elétrica";
+    public string inUseText => "Em uso";
+
+    private const string availableText = "Disponível";
+    private const string insufficientBalanceText = "Saldo insuficiente";
+    private const string useVehicleText = "Usar veículo";
+    private const string buyAndUseText = "Comprar e usar";
+    private const string purchaseTemplate = "Compra: R$ {preco}";
+    private const string speedHintText = "Chuva e trânsito podem reduzir a velocidade.";
+    private const string detailsTemplate = "{nome}{emUso}\n\nVelocidade base: {velocidade} células/s\nEmissão de CO2: {co2} g/célula\nCusto: R$ {custo}/célula\n{desgaste}{status}\n\n{aviso}";
+
     [Header("Managers")]
     public MoneyManager moneyManager;
+    public CargoManager cargoManager;
     public MaintenanceManager maintenanceManager;
+    public FuelManager fuelManager;
     public InvestmentManager investmentManager;
 
     [Header("Visual no mapa")]
@@ -55,8 +78,11 @@ public class VehicleManager : MonoBehaviour
     public float electricVanCO2 = 2f;
     public float electricVanCost = 2f;
 
-    [Header("Upgrade - Van Elétrica")]
-    public float electricVanPurchasePrice = 250f;
+    [Header("Compra dos veículos")]
+    [Min(0f)] public float vanPurchasePrice = 100f;
+    [Min(0f)] public float electricVanPurchasePrice = 200f;
+
+    private bool vanUnlocked = false;
 
     private bool electricVanUnlocked = false;
     private bool isAtDistributionCenter = false;
@@ -67,11 +93,16 @@ public class VehicleManager : MonoBehaviour
 
     void Start()
     {
+        if (cargoManager == null) cargoManager = FindFirstObjectByType<CargoManager>();
+        if (fuelManager == null) fuelManager = FindFirstObjectByType<FuelManager>();
+        if (fuelManager != null) fuelManager.FuelChanged += RefreshVehicleDetails;
+        if (maintenanceManager != null)
+            maintenanceManager.ConditionChanged += RefreshVehicleDetails;
+
         gridManager =
             FindFirstObjectByType<GridManager>();
 
-        if (!electricVanUnlocked &&
-            currentVehicle == VehicleType.ElectricVan)
+        if (!IsVehicleUnlocked(currentVehicle))
         {
             currentVehicle =
                 VehicleType.Bicycle;
@@ -102,11 +133,9 @@ public class VehicleManager : MonoBehaviour
         if (vehicleActionButton != null)
             vehicleActionButton.onClick.AddListener(ConfirmVehicleChoice);
 
-        UpdateVehicleText();
         UpdateVehicleVisual();
         UpdateVehicleSelectionVisibility();
         UpdateButtons();
-        UpdateElectricVanButtonText();
 
         if (maintenanceManager != null)
         {
@@ -137,13 +166,11 @@ public class VehicleManager : MonoBehaviour
 
         UpdateVehicleSelectionVisibility();
         UpdateButtons();
-        UpdateElectricVanButtonText();
     }
 
     public void MoneyChanged()
     {
         UpdateButtons();
-        UpdateElectricVanButtonText();
     }
 
     // Os botoes da lista abrem a ficha; a compra/troca exige o botao da ficha.
@@ -164,8 +191,9 @@ public class VehicleManager : MonoBehaviour
     {
         if (!hasVehiclePreview || !isAtDistributionCenter
             || (gridManager != null && gridManager.IsMoving())) return;
-        if (previewVehicle == VehicleType.ElectricVan && !electricVanUnlocked)
-            BuyElectricVan();
+        if (cargoManager != null && !cargoManager.CanUseVehicle(previewVehicle)) return;
+        if (!IsVehicleUnlocked(previewVehicle))
+            BuyVehicle(previewVehicle);
         else if (previewVehicle != currentVehicle)
             SelectVehicle(previewVehicle);
         RefreshVehicleDetails();
@@ -176,106 +204,111 @@ public class VehicleManager : MonoBehaviour
         if (!hasVehiclePreview) return;
         bool bicycle = previewVehicle == VehicleType.Bicycle;
         bool electric = previewVehicle == VehicleType.ElectricVan;
-        string name = bicycle ? "BICICLETA" : electric ? "VAN ELETRICA" : "VAN";
+        string name = GetVehicleName(previewVehicle);
         float speed = bicycle ? bicycleSpeed : electric ? electricVanSpeed : vanSpeed;
         float co2 = bicycle ? bicycleCO2 : electric ? electricVanCO2 : vanCO2;
         float cost = bicycle ? bicycleCost : electric ? electricVanCost : vanCost;
         float cellDistance = gridManager != null ? gridManager.cellSize : 70f;
         float cellsPerSecond = speed / Mathf.Max(.01f, cellDistance);
-        bool locked = electric && !electricVanUnlocked;
+        bool locked = !IsVehicleUnlocked(previewVehicle);
+        float purchasePrice = GetPurchasePrice(previewVehicle);
         bool active = !locked && currentVehicle == previewVehicle;
-        bool affordable = moneyManager != null && moneyManager.HasEnoughMoney(electricVanPurchasePrice);
-        string status = locked ? "Compra: R$ " + electricVanPurchasePrice.ToString("0.00")
-            : active ? "" : "Disponivel";
-        if (locked && !affordable) status += "\nSaldo insuficiente";
+        bool cargoFits = cargoManager == null || cargoManager.CanUseVehicle(previewVehicle);
+        bool affordable = moneyManager != null && moneyManager.HasEnoughMoney(purchasePrice);
+        string status = locked
+            ? (purchaseTemplate ?? "").Replace("{preco}", purchasePrice.ToString("0.00"))
+            : active ? "" : availableText;
+        if (locked && !affordable && !string.IsNullOrEmpty(insufficientBalanceText))
+            status += (string.IsNullOrEmpty(status) ? "" : "\n") + insufficientBalanceText;
+        if (!cargoFits) status += "\nCarga incompatível: conclua mais entregas antes de trocar.";
         if (vehicleDetailsText != null)
         {
-            vehicleDetailsText.text = name + (active ? " (Em uso)" : "")
-                + "\n\nVelocidade base: " + cellsPerSecond.ToString("0.0") + " celulas/s"
-                + "\nEmissao de CO2: " + co2.ToString("0.##") + " g/celula"
-                + "\nCusto: R$ " + cost.ToString("0.00") + "/celula"
-                + (string.IsNullOrEmpty(status) ? "" : "\n\n" + status)
-                + "\n\nChuva e transito podem reduzir a velocidade.";
+            vehicleDetailsText.richText = true;
+            vehicleDetailsText.text = (detailsTemplate ?? "")
+                .Replace("{nome}", name)
+                .Replace("{emUso}", active && !string.IsNullOrEmpty(inUseText) ? " (" + inUseText + ")" : "")
+                .Replace("{velocidade}", cellsPerSecond.ToString("0.0"))
+                .Replace("{co2}", co2.ToString("0.##"))
+                .Replace("{custo}", cost.ToString("0.00"))
+                .Replace("{desgaste}", GetPreviewWearText())
+                .Replace("{status}", string.IsNullOrEmpty(status) ? "" : "\n\n" + status)
+                .Replace("{aviso}", speedHintText ?? "");
+            vehicleDetailsText.text += "\nCapacidade: " + CargoManager.GetCapacity(previewVehicle) + " espaços"
+                + (bicycle ? " | Apenas pedidos pequenos" : " | Aceita volumosos");
         }
         if (vehicleActionButtonText != null)
-            vehicleActionButtonText.text = locked ? "Comprar e usar" : "Usar veiculo";
+            vehicleActionButtonText.text = locked ? buyAndUseText : useVehicleText;
         if (vehicleActionButton != null)
         {
             vehicleActionButton.gameObject.SetActive(!active);
             vehicleActionButton.interactable = isAtDistributionCenter && !active
-                && (!locked || affordable) && (gridManager == null || !gridManager.IsMoving());
+                && cargoFits && (!locked || affordable) && (gridManager == null || !gridManager.IsMoving());
         }
+    }
+
+    string GetPreviewWearText()
+    {
+        if (maintenanceManager == null) return "Desgaste: indisponível";
+        int wear = maintenanceManager.GetWearPercentage(previewVehicle);
+        string color = wear < 30 ? "#B2D925"
+            : wear < 60 ? "#FFD54F"
+            : wear < 80 ? "#FF9F43" : "#FF5C5C";
+        return "<color=" + color + ">Desgaste: " + wear + "%</color>";
     }
 
     void OnDestroy()
     {
+        if (fuelManager != null) fuelManager.FuelChanged -= RefreshVehicleDetails;
+        if (maintenanceManager != null)
+            maintenanceManager.ConditionChanged -= RefreshVehicleDetails;
         if (bicycleButton != null) bicycleButton.onClick.RemoveListener(SelectBicycle);
         if (vanButton != null) vanButton.onClick.RemoveListener(SelectVan);
         if (electricVanButton != null) electricVanButton.onClick.RemoveListener(ElectricVanButtonPressed);
         if (vehicleActionButton != null) vehicleActionButton.onClick.RemoveListener(ConfirmVehicleChoice);
     }
 
-    void BuyElectricVan()
+    void BuyVehicle(VehicleType type)
     {
-        if (!isAtDistributionCenter)
+        if (!isAtDistributionCenter || IsVehicleUnlocked(type)
+            || (gridManager != null && gridManager.IsMoving())) return;
+        if (type != VehicleType.Van && type != VehicleType.ElectricVan) return;
+        if (cargoManager != null && !cargoManager.CanUseVehicle(type)) return;
+        if (moneyManager == null) return;
+
+        float price = GetPurchasePrice(type);
+        if (!moneyManager.SpendMoney(price))
         {
-            return;
-        }
-
-        if (moneyManager == null)
-        {
-            Debug.LogError(
-                "MoneyManager não configurado."
-            );
-
-            return;
-        }
-
-        if (
-            !moneyManager.HasEnoughMoney(
-                electricVanPurchasePrice
-            )
-        )
-        {
-            Debug.Log(
-                "Saldo insuficiente para comprar a Van Elétrica."
-            );
-
             UpdateButtons();
-            UpdateElectricVanButtonText();
-
             return;
         }
 
-        if (
-            !moneyManager.SpendMoney(
-                electricVanPurchasePrice
-            )
-        )
-        {
-            return;
-        }
+        if (type == VehicleType.Van) vanUnlocked = true;
+        else electricVanUnlocked = true;
 
-        if (investmentManager != null)
-        {
-            investmentManager.AddInvestment(
-                electricVanPurchasePrice
-            );
-        }
-
-        electricVanUnlocked =
-            true;
-
-        Debug.Log(
-            "VAN ELÉTRICA DESBLOQUEADA!"
-        );
-
-        SelectVehicle(
-            VehicleType.ElectricVan
-        );
-
-        UpdateElectricVanButtonText();
+        if (investmentManager != null) investmentManager.AddInvestment(price);
+        SelectVehicle(type);
         UpdateButtons();
+    }
+
+    public bool IsVehicleUnlocked(VehicleType type)
+    {
+        switch (type)
+        {
+            case VehicleType.Bicycle: return true;
+            case VehicleType.Van: return vanUnlocked;
+            case VehicleType.ElectricVan: return electricVanUnlocked;
+            default: return false;
+        }
+    }
+
+    public float GetPurchasePrice(VehicleType type)
+    {
+        switch (type)
+        {
+            case VehicleType.Van: return Mathf.Max(0f, vanPurchasePrice);
+            case VehicleType.ElectricVan: return Mathf.Max(0f, electricVanPurchasePrice);
+            default: return 0f;
+        }
     }
 
     void SelectVehicle(
@@ -299,19 +332,16 @@ public class VehicleManager : MonoBehaviour
             return;
         }
 
-        if (
-            newVehicle ==
-                VehicleType.ElectricVan &&
-            !electricVanUnlocked
-        )
+        if (!IsVehicleUnlocked(newVehicle))
         {
             return;
         }
 
+        if (cargoManager != null && !cargoManager.CanUseVehicle(newVehicle)) return;
+
         currentVehicle =
             newVehicle;
 
-        UpdateVehicleText();
         UpdateVehicleVisual();
         UpdateButtons();
 
@@ -404,11 +434,6 @@ public class VehicleManager : MonoBehaviour
         RefreshVehicleDetails();
     }
 
-    void UpdateElectricVanButtonText()
-    {
-        if (electricVanButtonText != null) electricVanButtonText.text = "Van Eletrica";
-    }
-
     public float GetSpeed()
     {
         switch (currentVehicle)
@@ -462,19 +487,17 @@ public class VehicleManager : MonoBehaviour
 
     public string GetVehicleName()
     {
-        switch (currentVehicle)
+        return GetVehicleName(currentVehicle);
+    }
+
+    public string GetVehicleName(VehicleType type)
+    {
+        switch (type)
         {
-            case VehicleType.Bicycle:
-                return "Bicicleta";
-
-            case VehicleType.Van:
-                return "Van";
-
-            case VehicleType.ElectricVan:
-                return "Van Elétrica";
+            case VehicleType.Van: return vanName;
+            case VehicleType.ElectricVan: return electricVanName;
+            default: return bicycleName;
         }
-
-        return "Bicicleta";
     }
 
     public bool IsElectricVanUnlocked()
@@ -482,13 +505,4 @@ public class VehicleManager : MonoBehaviour
         return electricVanUnlocked;
     }
 
-    void UpdateVehicleText()
-    {
-        if (vehicleText != null)
-        {
-            vehicleText.text =
-                "Veículo: " +
-                GetVehicleName();
-        }
-    }
 }

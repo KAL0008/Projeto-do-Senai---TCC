@@ -8,7 +8,7 @@ public class GridManager : MonoBehaviour
     [Header("Mapa por fase")]
     private int faseAtual = 1;
     public int FaseAtual => faseAtual;
-    public int columns { get; private set; } = 9;
+    public int columns { get; private set; } = 15;
     public int rows { get; private set; } = 9;
     private bool mapaInicializado;
 
@@ -38,8 +38,8 @@ public class GridManager : MonoBehaviour
     void ConfigurarDimensoes()
     {
         faseAtual = Mathf.Clamp(faseAtual, 1, 5);
-        int[] larguras = { 9, 13, 17, 21, 25 };
-        int[] alturas = { 9, 11, 15, 17, 21 };
+        int[] larguras = { 15, 19, 23, 27, 31 };
+        int[] alturas = { 9, 11, 13, 15, 17 };
         columns = larguras[faseAtual - 1];
         rows = alturas[faseAtual - 1];
     }
@@ -70,6 +70,8 @@ public class GridManager : MonoBehaviour
         gridCells = null;
         vehicle = null;
         originCell = workshopCell = distributionCenterCell = null;
+        workshopEntrance = null;
+        fuelStationCell = fuelStationEntrance = null;
         deliveryDestinations.Clear();
         waitingForReturnToCenter = false;
         isMoving = false;
@@ -110,6 +112,7 @@ public class GridManager : MonoBehaviour
     public DeliveryManager deliveryManager;
     public CO2Manager co2Manager;
     public CostManager costManager;
+    public FuelManager fuelManager;
     public RouteInfoManager routeInfoManager;
     public WeatherManager weatherManager;
 
@@ -136,6 +139,7 @@ public class GridManager : MonoBehaviour
     private GridCell originCell;
     private readonly List<GridCell> deliveryDestinations = new List<GridCell>();
     public int PendingOrderCount => deliveryDestinations.Count;
+    public List<GridCell> GetPendingDestinations() { return new List<GridCell>(deliveryDestinations); }
     private GridCell workshopCell;
     private GridCell distributionCenterCell;
 
@@ -160,6 +164,7 @@ public class GridManager : MonoBehaviour
 
     void Start()
     {
+        if (fuelManager == null) fuelManager = FindFirstObjectByType<FuelManager>();
         faseAtual = deliveryManager != null ? deliveryManager.FaseAtual : 1;
         InicializarMapa();
     }
@@ -171,6 +176,7 @@ public class GridManager : MonoBehaviour
         CreateRoads();
         ConfigureRoadVisuals();
         CreateWorkshop();
+        CreateFuelStation();
         CreateDistributionCenter();
         PrepareOrigin();
         CreateVehicle();
@@ -249,8 +255,8 @@ public class GridManager : MonoBehaviour
         float padding = Mathf.Max(0f, mapPadding);
         float width = Mathf.Max(0f, mapArea.rect.width - 2f * padding);
         float height = Mathf.Max(0f, mapArea.rect.height - 2f * padding);
-        float scale = Mathf.Min(1f,
-            Mathf.Min(width / mapBoundsSize.x, height / mapBoundsSize.y));
+        // Amplia ou reduz para ocupar a area reservada, sem distorcer o mapa.
+        float scale = Mathf.Min(width / mapBoundsSize.x, height / mapBoundsSize.y);
 
         mapContent.localScale = new Vector3(scale, scale, 1f);
         mapContent.anchoredPosition = -mapBoundsCenter * scale;
@@ -352,30 +358,62 @@ public class GridManager : MonoBehaviour
             && gridCells[r, c].baseCellType == GridCell.CellType.Road;
     }
 
+    private GridCell workshopEntrance;
+    private GridCell fuelStationCell;
+    private GridCell fuelStationEntrance;
+
     void CreateWorkshop()
     {
-        workshopCell = gridCells[rows / 2, columns / 2 - 3];
-        workshopCell.SetBaseType(GridCell.CellType.Workshop);
+        CreateServiceLot(GridCell.CellType.Workshop, out workshopCell, out workshopEntrance);
+    }
+
+    void CreateFuelStation()
+    {
+        CreateServiceLot(GridCell.CellType.FuelStation, out fuelStationCell, out fuelStationEntrance);
+    }
+
+    void CreateServiceLot(GridCell.CellType type, out GridCell service, out GridCell entrance)
+    {
+        service = entrance = null;
+        var lots = new List<GridCell>();
+        for (int r = 0; r < rows; r++)
+        {
+            for (int c = 0; c < columns; c++)
+            {
+                GridCell lot = gridCells[r, c];
+                if (lot.baseCellType != GridCell.CellType.Empty) continue;
+                if (IsServiceEntrancePosition(r + 1, c) || IsServiceEntrancePosition(r - 1, c)
+                    || IsServiceEntrancePosition(r, c + 1) || IsServiceEntrancePosition(r, c - 1)) lots.Add(lot);
+            }
+        }
+        if (lots.Count == 0)
+        {
+            Debug.LogError("Nenhum lote com acesso disponivel para " + type);
+            return;
+        }
+        service = lots[Random.Range(0, lots.Count)];
+        int row = service.row;
+        int col = service.column;
+        var entrances = new List<GridCell>();
+        if (IsServiceEntrancePosition(row + 1, col)) entrances.Add(gridCells[row + 1, col]);
+        if (IsServiceEntrancePosition(row - 1, col)) entrances.Add(gridCells[row - 1, col]);
+        if (IsServiceEntrancePosition(row, col + 1)) entrances.Add(gridCells[row, col + 1]);
+        if (IsServiceEntrancePosition(row, col - 1)) entrances.Add(gridCells[row, col - 1]);
+        entrance = entrances[Random.Range(0, entrances.Count)];
+        service.SetBaseType(type);
+        service.ConfigureRoadVisual(entrance.row > row, entrance.column > col,
+            entrance.row < row, entrance.column < col);
+    }
+
+    bool IsServiceEntrancePosition(int row, int column)
+    {
+        return IsRoadPosition(row, column);
     }
 
     void CreateDistributionCenter()
     {
         distributionCenterCell = gridCells[rows / 2, columns / 2];
         distributionCenterCell.SetBaseType(GridCell.CellType.DistributionCenter);
-        if (faseAtual > 1) CreateLockedMiniCenters();
-    }
-
-    void CreateLockedMiniCenters()
-    {
-        GridCell[] miniCenters =
-        {
-            gridCells[1, 1],
-            gridCells[1, columns - 2],
-            gridCells[rows - 2, 1],
-            gridCells[rows - 2, columns - 2]
-        };
-        foreach (GridCell miniCenter in miniCenters)
-            miniCenter.SetBaseType(GridCell.CellType.MiniCenterLocked);
     }
 
     void PrepareOrigin()
@@ -711,7 +749,9 @@ public class GridManager : MonoBehaviour
             if (cell != current && cell.baseCellType == GridCell.CellType.Road && reachable.Contains(cell))
                 candidates.Add(cell);
 
-        int amount = Mathf.Min(Mathf.Clamp(requested, 1, 5), candidates.Count);
+        // Nunca aceite menos pedidos do que foi exibido na prévia.
+        int amount = Mathf.Clamp(requested, 1, 5);
+        if (candidates.Count < amount) return;
         for (int i = 0; i < amount; i++)
         {
             int index = Random.Range(0, candidates.Count);
@@ -847,6 +887,12 @@ public class GridManager : MonoBehaviour
             return;
         }
 
+        if (!HasFuelForRoute(selectedPath))
+        {
+            if (routeInfoManager != null) routeInfoManager.ShowInsufficientFuel();
+            return;
+        }
+
         if (
             maintenanceManager != null &&
             !maintenanceManager
@@ -891,6 +937,12 @@ public class GridManager : MonoBehaviour
             selectedPath.Count == 0
         )
         {
+            return;
+        }
+
+        if (!HasFuelForRoute(selectedPath))
+        {
+            if (routeInfoManager != null) routeInfoManager.ShowInsufficientFuel();
             return;
         }
 
@@ -1012,6 +1064,63 @@ public class GridManager : MonoBehaviour
             wearRequired,
             congestionCount
         );
+        if (fuelManager != null && vehicleManager != null
+            && fuelManager.ConsumesFuel(vehicleManager.currentVehicle))
+        {
+            float perCell = fuelManager.GetConsumption(vehicleManager.currentVehicle);
+            int reserve = GetServiceDistance(path[path.Count - 1]);
+            routeInfoManager.ShowFuelRequirement(
+                fuelManager.GetLabel(vehicleManager.currentVehicle),
+                distance * perCell, reserve * perCell);
+        }
+    }
+
+    public bool IsAtFuelStation()
+    {
+        return !isMoving && gridCells != null && fuelStationCell != null
+            && gridCells[vehicleRow, vehicleColumn] == fuelStationCell;
+    }
+
+    public bool IsAtWorkshop()
+    {
+        return !isMoving && gridCells != null && workshopCell != null
+            && gridCells[vehicleRow, vehicleColumn] == workshopCell;
+    }
+
+    public void RefreshSelectedRoute()
+    {
+        if (isMoving || selectedPath == null || selectedPath.Count == 0) return;
+        ShowRouteInformation(selectedPath);
+        UpdateRouteButtonForCondition();
+    }
+
+    bool HasFuelForRoute(List<GridCell> path)
+    {
+        if (fuelManager == null || vehicleManager == null
+            || !fuelManager.ConsumesFuel(vehicleManager.currentVehicle)) return true;
+        if (path == null || path.Count == 0) return false;
+        int reserve = GetServiceDistance(path[path.Count - 1]);
+        return reserve >= 0 && fuelManager.CanTravel(path.Count + reserve);
+    }
+
+    int GetServiceDistance(GridCell start)
+    {
+        var queue = new Queue<GridCell>();
+        var distance = new Dictionary<GridCell, int>();
+        queue.Enqueue(start);
+        distance[start] = 0;
+        while (queue.Count > 0)
+        {
+            GridCell cell = queue.Dequeue();
+            if (cell == fuelStationCell || cell == distributionCenterCell) return distance[cell];
+            foreach (GridCell neighbour in GetNeighbours(cell))
+            {
+                if (distance.ContainsKey(neighbour)) continue;
+                distance[neighbour] = distance[cell] + 1;
+                queue.Enqueue(neighbour);
+            }
+        }
+        return -1;
     }
 
     bool IsWalkable(
@@ -1194,6 +1303,17 @@ public class GridManager : MonoBehaviour
             cell.column - 1
         );
 
+        // Servicos sao destinos com entrada unica, nunca atalhos entre ruas.
+        if (cell == workshopCell)
+            neighbours.RemoveAll(neighbour => neighbour != workshopEntrance);
+        else if (cell == fuelStationCell)
+            neighbours.RemoveAll(neighbour => neighbour != fuelStationEntrance);
+        else
+        {
+            if (cell != workshopEntrance) neighbours.Remove(workshopCell);
+            if (cell != fuelStationEntrance) neighbours.Remove(fuelStationCell);
+        }
+
         return neighbours;
     }
 
@@ -1247,6 +1367,7 @@ public class GridManager : MonoBehaviour
             GridCell cell in path
         )
         {
+            if (fuelManager != null && !fuelManager.CanTravel(1)) break;
             yield return StartCoroutine(
                 MoveToCell(cell)
             );
@@ -1256,6 +1377,8 @@ public class GridManager : MonoBehaviour
 
             vehicleColumn =
                 cell.column;
+
+            if (fuelManager != null) fuelManager.ConsumeCell();
 
             if (maintenanceManager != null)
             {
@@ -1421,7 +1544,7 @@ public class GridManager : MonoBehaviour
         GridCell current = gridCells[vehicleRow, vehicleColumn];
         if (!deliveryDestinations.Remove(current)) return false;
         current.RestoreBaseType();
-        deliveryManager.CompleteDelivery();
+        deliveryManager.CompleteDelivery(current);
         waitingForReturnToCenter = !deliveryManager.HasActiveDelivery();
         return true;
     }

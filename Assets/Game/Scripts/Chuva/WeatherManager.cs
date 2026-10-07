@@ -5,6 +5,7 @@ public class WeatherManager : MonoBehaviour
 {
     [Header("Interface")]
     public TMP_Text weatherText;
+    public TMP_Text weatherEffectText;
     public GameObject sunIcon;
     public GameObject rainIcon;
 
@@ -17,7 +18,7 @@ public class WeatherManager : MonoBehaviour
 
     private bool isRaining = false;
 
-    void Start()
+    private void Start()
     {
         UpdateWeatherInterface();
     }
@@ -37,11 +38,20 @@ public class WeatherManager : MonoBehaviour
         }
     }
 
-    void UpdateWeatherInterface()
+    private void UpdateWeatherInterface()
     {
         if (weatherText != null)
         {
-            weatherText.text = "Tempo:";
+            weatherText.text = isRaining ? "Chuva" : "Ensolarado";
+        }
+
+        if (weatherEffectText != null)
+        {
+            bool speedReduced = isRaining && rainSpeedMultiplier < 1f;
+
+            weatherEffectText.text = speedReduced
+                ? "Velocidade reduzida"
+                : "";
         }
 
         if (sunIcon != null)

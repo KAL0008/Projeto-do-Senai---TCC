@@ -13,12 +13,18 @@ public class DeliveryManager : MonoBehaviour
     public CostManager costManager;
     public MoneyManager moneyManager;
     public GridManager gridManager;
+    public CargoManager cargoManager;
 
     [Header("Interface")]
     public TMP_Text timerText;
     public GameObject timeUpMessage;
     public TMP_Text deliveriesText;
     public TMP_Text pendingOrdersText;
+
+    [Header("Prévia dos pedidos no Centro")]
+    public TMP_Text orderPreviewText;
+    private bool offerReady;
+    private float offeredTime;
 
     [Header("Resultado da Entrega")]
     public GameObject deliveryResultPanel;
@@ -28,9 +34,7 @@ public class DeliveryManager : MonoBehaviour
     private float batchCO2;
     private float batchProfit;
     private int batchLateOrders;
-    private bool lastOrderWasLate;
     private string lastEnvironmentalResult = "";
-    private float lastOrderCost, lastOrderCO2, lastOrderProfit;
 
     [Header("Fases")]
     public TMP_Text phaseText;
@@ -130,6 +134,7 @@ public class DeliveryManager : MonoBehaviour
     {
         // Ler a escolha antes de o GridManager gerar o mapa em Start.
         FaseAtual = PhaseProgress.SelectedPhase;
+        if (cargoManager == null) cargoManager = FindFirstObjectByType<CargoManager>();
         ValidatePhaseSettings();
         ConfigureResultPanel();
         UpdateTimerText();
@@ -150,16 +155,18 @@ public class DeliveryManager : MonoBehaviour
     void Update()
     {
         UpdateDeliveryTimer();
-        if (deliveryActive && deliveryResultPanel != null && deliveryResultPanel.activeSelf)
-            ShowDeliveryResult(lastOrderCost, lastOrderCO2, lastOrderProfit);
+        EnsureOrderOffer();
+        RefreshOrderPreview();
         RefreshTakeOrderButton();
     }
 
     void ShowInstructions()
     {
+        offerReady = false;
         phaseStarted = false;
         deliveryActive = false;
         pendingOrders = ordersInBatch = 0;
+        if (cargoManager != null) cargoManager.ClearCargo();
         UpdateDeliveriesText();
         deliveryVersion++;
         currentDeliveryTime = 0f;
@@ -173,7 +180,7 @@ public class DeliveryManager : MonoBehaviour
         {
             instructionsText.text = "COMO JOGAR - FASE " + FaseAtual
                 + "\n\nSua meta: concluir " + GetDeliveriesToFinish() + " pedidos."
-                + "\n\n1. No Centro, clique em PEGAR PEDIDO para sortear de 1 a 5 pedidos, conforme a fase."
+                + "\n\n1. No Centro, confira a prévia, escolha um veículo compatível e clique em ACEITAR CARGA. Bicicleta: 2 espaços; vans: 5. Pequeno: 1 espaço; volumoso: 3, apenas nas vans."
                 + "\n2. Os pedidos ficam marcados no mapa. Escolha a ordem, confira a rota e clique em INICIAR ROTA."
                 + "\n3. Cada endereco visitado entrega um pedido, inclusive ao passar por ele durante uma rota."
                 + "\n4. Entregue todos os pedidos da carga antes de retirar mais no Centro."
@@ -209,31 +216,94 @@ public class DeliveryManager : MonoBehaviour
     public bool CanTakeOrder()
     {
         return phaseStarted && !changingPhase && !IsPhaseCompleted()
-            && !deliveryActive && gridManager != null
-            && gridManager.IsAtDistributionCenter();
+            && !deliveryActive && cargoManager != null && gridManager != null
+            && gridManager.IsAtDistributionCenter() && !gridManager.IsMoving();
     }
 
     void RefreshTakeOrderButton()
     {
         if (takeOrderButton == null) return;
         takeOrderButton.gameObject.SetActive(phaseStarted && !IsPhaseCompleted());
-        takeOrderButton.interactable = CanTakeOrder();
+        takeOrderButton.interactable = CanAcceptOrderOffer();
+    }
+
+    void EnsureOrderOffer()
+    {
+        if (offerReady || !CanTakeOrder() || moneyManager == null
+            || cargoManager.vehicleManager == null) return;
+        VehicleManager vehicles = cargoManager.vehicleManager;
+        // Garante uma oferta transportável por algum veículo já adquirido.
+        bool ownsVan = vehicles.IsVehicleUnlocked(VehicleManager.VehicleType.Van)
+            || vehicles.IsVehicleUnlocked(VehicleManager.VehicleType.ElectricVan);
+        var planningVehicle = ownsVan ? VehicleManager.VehicleType.Van
+            : VehicleManager.VehicleType.Bicycle;
+        int count = cargoManager.PlanOrders(DrawOrderCount(), FaseAtual, planningVehicle);
+        if (count <= 0) return;
+        int minimum = Mathf.Clamp(minimumDeliveryTime, 1, 86400);
+        int maximum = Mathf.Clamp(maximumDeliveryTime, minimum, 86400);
+        offeredTime = Random.Range(minimum, maximum + 1)
+            + Mathf.Max(0f, extraSecondsPerOrder) * (count - 1);
+        offerReady = true;
+    }
+
+    public bool CanAcceptOrderOffer()
+    {
+        return CanTakeOrder() && offerReady && moneyManager != null
+            && cargoManager.vehicleManager != null
+            && cargoManager.CanCarryPlannedOrders(cargoManager.vehicleManager.currentVehicle);
+    }
+
+    void RefreshOrderPreview()
+    {
+        if (orderPreviewText == null) return;
+        string text;
+        if (deliveryActive)
+            text = "CARGA EM ANDAMENTO\nEntregue os " + pendingOrders
+                + " pedido(s) restantes antes de aceitar outra carga.";
+        else if (!phaseStarted || IsPhaseCompleted())
+            text = "PEDIDOS\nInicie a fase para consultar os pedidos.";
+        else if (!offerReady)
+            text = "PEDIDOS\nVá ao Centro para consultar uma carga disponível.";
+        else
+        {
+            VehicleManager vehicles = cargoManager.vehicleManager;
+            bool needsVan = cargoManager.PlannedBulkyCount > 0 || cargoManager.PlannedSpaceCount > 2;
+            text = "CARGA DISPONÍVEL\n\nPedidos: " + cargoManager.PlannedOrderCount
+                + "\nPequenos: " + cargoManager.PlannedSmallCount + " (1 espaço cada)"
+                + "\nVolumosos: " + cargoManager.PlannedBulkyCount + " (3 espaços cada)"
+                + "\nEspaço necessário: " + cargoManager.PlannedSpaceCount
+                + "\nPagamento bruto: R$ "
+                + (moneyManager.GetDeliveryPayment() * cargoManager.PlannedOrderCount).ToString("0.00")
+                + "\nPrazo da carga: " + Mathf.CeilToInt(offeredTime) + "s"
+                + "\nVeículo necessário: " + (needsVan ? "Van comum ou elétrica" : "Qualquer veículo")
+                + "\n\nEm uso: " + vehicles.GetVehicleName()
+                + (cargoManager.CanCarryPlannedOrders(vehicles.currentVehicle)
+                    ? "\nVeículo compatível." : "\nSelecione USAR VEÍCULO na ficha de uma van.")
+                + "\n\nO prazo começa ao aceitar. Custos são descontados do pagamento.";
+        }
+        if (orderPreviewText.text != text) orderPreviewText.text = text;
     }
 
     public void TakeOrder()
     {
-        if (!CanTakeOrder()) return;
-        int requestedOrders = DrawOrderCount();
-        if (requestedOrders <= 0 || !gridManager.TryPrepareOrder(requestedOrders)) return;
+        // A primeira consulta apenas prepara a oferta; nunca aceita uma carga invisível.
+        if (!offerReady)
+        {
+            EnsureOrderOffer();
+            RefreshOrderPreview();
+            return;
+        }
+        if (!CanAcceptOrderOffer()) return;
+        int requestedOrders = cargoManager.PlannedOrderCount;
+        if (!gridManager.TryPrepareOrder(requestedOrders)) return;
+        cargoManager.AssignDestinations(gridManager.GetPendingDestinations());
         pendingOrders = ordersInBatch = gridManager.PendingOrderCount;
         batchCost = batchCO2 = batchProfit = 0f;
         batchLateOrders = 0;
         deliveryActive = true;
         deliveryVersion++;
-        int minimum = Mathf.Clamp(minimumDeliveryTime, 1, 86400);
-        int maximum = Mathf.Clamp(maximumDeliveryTime, minimum, 86400);
-        deliveryTime = Random.Range(minimum, maximum + 1)
-            + Mathf.Max(0f, extraSecondsPerOrder) * (ordersInBatch - 1);
+        deliveryTime = offeredTime;
+        offerReady = false;
         currentDeliveryTime = deliveryTime;
         deliveryCompleted = false;
         timeExpired = false;
@@ -268,17 +338,19 @@ public class DeliveryManager : MonoBehaviour
             : "Prazo:";
     }
 
-    public void CompleteDelivery()
+    public void CompleteDelivery(GridCell destination = null)
     {
         if (!phaseStarted || !deliveryActive || deliveryCompleted || IsPhaseCompleted() || changingPhase) return;
         if (pendingOrders <= 0 || gridManager == null
             || gridManager.PendingOrderCount != pendingOrders - 1) return;
         // O GridManager remove o endereco antes desta chamada: impede pagamento duplicado.
         pendingOrders--;
+        if (cargoManager != null) cargoManager.Deliver(destination);
         deliveryCompleted = pendingOrders == 0;
         deliveryActive = pendingOrders > 0;
         deliveryVersion++;
         UpdateTimerText();
+        if (!deliveryActive && timeUpMessage != null) timeUpMessage.SetActive(false);
         completedDeliveries++;
         totalCompletedDeliveries++;
         UpdateDeliveriesText();
@@ -298,10 +370,7 @@ public class DeliveryManager : MonoBehaviour
         float orderCO2 = co2Manager != null ? co2Manager.GetDeliveryCO2() : 0f;
         float orderProfit = moneyManager != null ? moneyManager.GetLastDeliveryProfit() : 0f;
         lastEnvironmentalResult = co2Manager != null ? co2Manager.GetEnvironmentalResult() : "";
-        lastOrderWasLate = timeExpired;
-        lastOrderCost = deliveryCost;
-        lastOrderCO2 = orderCO2;
-        lastOrderProfit = orderProfit;
+        lastEnvironmentalResult = (lastEnvironmentalResult ?? "").Replace("\u2082", "2");
         batchCost += deliveryCost;
         batchCO2 += orderCO2;
         batchProfit += orderProfit;
@@ -331,26 +400,13 @@ public class DeliveryManager : MonoBehaviour
     void ConfigureResultPanel()
     {
         if (deliveryResultPanel == null) return;
-        Image background = deliveryResultPanel.GetComponent<Image>();
-        if (background == null) background = deliveryResultPanel.AddComponent<Image>();
-        background.sprite = null;
-        background.color = new Color(0.12f, 0.08f, 0.24f, 1f);
-        background.raycastTarget = false;
         CanvasGroup group = deliveryResultPanel.GetComponent<CanvasGroup>();
         if (group == null) group = deliveryResultPanel.AddComponent<CanvasGroup>();
         group.alpha = 1f;
         group.interactable = false;
         group.blocksRaycasts = false;
         if (deliveryResultText != null)
-        {
             deliveryResultText.raycastTarget = false;
-            deliveryResultText.color = Color.white;
-            deliveryResultText.richText = true;
-            deliveryResultText.alignment = TextAlignmentOptions.TopLeft;
-            deliveryResultText.enableAutoSizing = true;
-            deliveryResultText.fontSizeMin = 14f;
-            deliveryResultText.fontSizeMax = 18f;
-        }
     }
 
     void ShowDeliveryResult(float deliveryCost, float orderCO2, float orderProfit)
@@ -359,23 +415,22 @@ public class DeliveryManager : MonoBehaviour
         if (deliveryActive)
         {
             string remaining = pendingOrders == 1 ? "Resta 1 pedido" : "Restam " + pendingOrders + " pedidos";
-            deliveryResultText.text = "<b><color=#B2D925>PEDIDO ENTREGUE!</color></b> — " + remaining
-                + "\n" + (timeExpired ? (lastOrderWasLate ? "Entregue com atraso | Prazo da carga esgotado" : "Pedido entregue no prazo | Prazo da carga esgotado")
-                    : "Prazo restante da carga: " + Mathf.CeilToInt(currentDeliveryTime) + "s")
+            deliveryResultText.text = "PEDIDO ENTREGUE! - " + remaining
+                + "\n" + (timeExpired ? "Entregue com atraso" : "Entregue dentro do prazo")
                 + "\nCusto do trecho: R$ " + deliveryCost.ToString("0.00")
-                + " | CO₂: " + orderCO2.ToString("0") + " g"
+                + " | CO2: " + orderCO2.ToString("0") + " g"
                 + "\nLucro deste pedido: R$ " + orderProfit.ToString("0.00");
             if (!string.IsNullOrEmpty(lastEnvironmentalResult))
                 deliveryResultText.text += "\n" + lastEnvironmentalResult;
         }
         else
         {
-            deliveryResultText.text = "<b><color=#B2D925>CARGA CONCLUÍDA!</color></b> — " + ordersInBatch
+            deliveryResultText.text = "CARGA CONCLUÍDA! - " + ordersInBatch
                 + (ordersInBatch == 1 ? " pedido entregue" : " pedidos entregues")
                 + "\n" + (batchLateOrders == 0 ? "Entregue dentro do prazo"
                     : "Pedidos com atraso: " + batchLateOrders + "/" + ordersInBatch)
                 + "\nCusto total: R$ " + batchCost.ToString("0.00")
-                + " | CO₂ total: " + batchCO2.ToString("0") + " g"
+                + " | CO2 total: " + batchCO2.ToString("0") + " g"
                 + "\nLucro total da carga: R$ " + batchProfit.ToString("0.00")
                 + "\nVolte ao Centro para pegar novos pedidos.";
         }
@@ -400,7 +455,7 @@ public class DeliveryManager : MonoBehaviour
         {
             phaseResultText.text += "\n\nÚLTIMA CARGA: " + ordersInBatch + " pedido(s)"
                 + "\nCusto: R$ " + batchCost.ToString("0.00")
-                + " | CO₂: " + batchCO2.ToString("0") + " g"
+                + " | CO2: " + batchCO2.ToString("0") + " g"
                 + "\nLucro: R$ " + batchProfit.ToString("0.00")
                 + " | Atrasos: " + batchLateOrders;
         }

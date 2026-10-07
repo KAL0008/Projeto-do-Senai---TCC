@@ -7,100 +7,53 @@ public class RouteInfoManager : MonoBehaviour
     [Header("Interface")]
     public TMP_Text routeInfoText;
     public Button startRouteButton;
-
     private GridManager gridManager;
+    private string baseText = "";
 
     void Start()
     {
-        gridManager =
-            FindFirstObjectByType<GridManager>();
-
-        if (startRouteButton != null)
-        {
-            startRouteButton.onClick.AddListener(
-                StartSelectedRoute
-            );
-
-            startRouteButton.interactable =
-                false;
-        }
-
+        gridManager = FindFirstObjectByType<GridManager>();
+        if (startRouteButton != null) startRouteButton.onClick.AddListener(StartSelectedRoute);
         ClearRouteInfo();
     }
-
-    public void ShowRouteInfo(
-        int distance,
-        int wearRequired,
-        int congestionCount
-    )
+    void OnDestroy()
     {
-        if (routeInfoText != null)
-        {
-            routeInfoText.text =
-                "ROTA SELECIONADA\n\n" +
-                "Distância: " +
-                distance +
-                " células\n" +
-                "Desgaste: " +
-                wearRequired +
-                "%\n" +
-                "Congestionamentos: " +
-                congestionCount;
-        }
-
+        if (startRouteButton != null) startRouteButton.onClick.RemoveListener(StartSelectedRoute);
+    }
+    public void ShowRouteInfo(int distance, int wearRequired, int congestionCount)
+    {
+        baseText = "ROTA SELECIONADA\n\nDistância: " + distance + " células\nDesgaste: "
+            + wearRequired + "%\nCongestionamentos: " + congestionCount;
+        SetText(baseText);
         SetButtonState(true);
     }
-
-    public void ShowNoRoute()
+    public void ShowFuelRequirement(string label, float required, float reserve)
     {
-        if (routeInfoText != null)
-        {
-            routeInfoText.text =
-                "ROTA INDISPONÍVEL";
-        }
-
+        baseText += "\n" + label + " na rota: " + required.ToString("0.#") + "%"
+            + "\nReserva até o posto: " + reserve.ToString("0.#") + "%";
+        SetText(baseText);
+    }
+    public void ShowInsufficientFuel()
+    {
+        SetText(baseText + "\n\nAUTONOMIA INSUFICIENTE\nAbasteça ou escolha uma rota menor.");
         SetButtonState(false);
     }
-
+    public void ShowNoRoute() { SetText("ROTA INDISPONÍVEL"); SetButtonState(false); }
     public void ShowInsufficientCondition()
     {
-        if (routeInfoText != null)
-        {
-            routeInfoText.text +=
-                "\n\nCONDIÇÃO INSUFICIENTE";
-        }
-
+        SetText(baseText + "\n\nDESGASTE ALTO PARA ESTA ROTA");
         SetButtonState(false);
     }
-
     public void ClearRouteInfo()
     {
-        if (routeInfoText != null)
-        {
-            routeInfoText.text =
-                "ROTA\n\n" +
-                "Selecione um destino";
-        }
-
+        baseText = "ROTA\n\nSelecione um destino";
+        SetText(baseText);
         SetButtonState(false);
     }
-
-    public void SetButtonState(
-        bool state
-    )
+    void SetText(string text) { if (routeInfoText != null) routeInfoText.text = text; }
+    public void SetButtonState(bool state)
     {
-        if (startRouteButton != null)
-        {
-            startRouteButton.interactable =
-                state;
-        }
+        if (startRouteButton != null) startRouteButton.interactable = state;
     }
-
-    void StartSelectedRoute()
-    {
-        if (gridManager != null)
-        {
-            gridManager.StartSelectedRoute();
-        }
-    }
+    void StartSelectedRoute() { if (gridManager != null) gridManager.StartSelectedRoute(); }
 }

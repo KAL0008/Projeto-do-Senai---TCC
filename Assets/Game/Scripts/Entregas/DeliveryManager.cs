@@ -29,7 +29,11 @@ public class DeliveryManager : MonoBehaviour
     [Header("Resultado da Entrega")]
     public GameObject deliveryResultPanel;
     public TMP_Text deliveryResultText;
-    [Min(1f)] public float cargoSummaryDuration = 7f;
+    public Button deliverySummaryButton;
+    public TMP_Text deliverySummaryButtonText;
+    public Button closeDeliverySummaryButton;
+    private string savedDeliverySummary = "";
+    private bool hasUnreadDeliverySummary;
     private float batchCost;
     private float batchCO2;
     private float batchProfit;
@@ -137,6 +141,11 @@ public class DeliveryManager : MonoBehaviour
         if (cargoManager == null) cargoManager = FindFirstObjectByType<CargoManager>();
         ValidatePhaseSettings();
         ConfigureResultPanel();
+        if (deliverySummaryButton != null)
+            deliverySummaryButton.onClick.AddListener(OpenDeliverySummary);
+        if (closeDeliverySummaryButton != null)
+            closeDeliverySummaryButton.onClick.AddListener(CloseDeliverySummary);
+        RefreshDeliverySummaryButton();
         UpdateTimerText();
         RefreshTakeOrderButton();
         if (timeUpMessage != null) timeUpMessage.SetActive(false);
@@ -396,45 +405,83 @@ public class DeliveryManager : MonoBehaviour
         }
     }
 
-    // O painel e apenas informativo: nunca captura cliques nem pausa o jogo.
+    // O resumo abre apenas pelo botão. O jogo continua enquanto ele está aberto.
     void ConfigureResultPanel()
     {
         if (deliveryResultPanel == null) return;
         CanvasGroup group = deliveryResultPanel.GetComponent<CanvasGroup>();
         if (group == null) group = deliveryResultPanel.AddComponent<CanvasGroup>();
         group.alpha = 1f;
-        group.interactable = false;
-        group.blocksRaycasts = false;
-        if (deliveryResultText != null)
-            deliveryResultText.raycastTarget = false;
+        group.interactable = true;
+        group.blocksRaycasts = true;
+        if (deliveryResultText != null) deliveryResultText.raycastTarget = false;
+    }
+
+    void RefreshDeliverySummaryButton()
+    {
+        bool available = !string.IsNullOrEmpty(savedDeliverySummary);
+        if (deliverySummaryButton != null)
+            deliverySummaryButton.interactable = available;
+        if (deliverySummaryButtonText != null)
+            deliverySummaryButtonText.text = hasUnreadDeliverySummary
+                ? "Resumo da entrega\n• Novo" : "Resumo da entrega";
+    }
+
+    public void OpenDeliverySummary()
+    {
+        if (string.IsNullOrEmpty(savedDeliverySummary)
+            || deliveryResultPanel == null || deliveryResultText == null) return;
+        deliveryResultText.text = savedDeliverySummary;
+        deliveryResultPanel.SetActive(true);
+        deliveryResultPanel.transform.SetAsLastSibling();
+        hasUnreadDeliverySummary = false;
+        RefreshDeliverySummaryButton();
+    }
+
+    public void CloseDeliverySummary()
+    {
+        if (deliveryResultPanel != null) deliveryResultPanel.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        if (deliverySummaryButton != null)
+            deliverySummaryButton.onClick.RemoveListener(OpenDeliverySummary);
+        if (closeDeliverySummaryButton != null)
+            closeDeliverySummaryButton.onClick.RemoveListener(CloseDeliverySummary);
     }
 
     void ShowDeliveryResult(float deliveryCost, float orderCO2, float orderProfit)
     {
-        if (deliveryResultText == null) return;
+        // Uma cópia do resultado não muda ao aceitar outra carga ou reiniciar os custos.
+        string heading = "FASE " + FaseAtual + " — ";
         if (deliveryActive)
         {
             string remaining = pendingOrders == 1 ? "Resta 1 pedido" : "Restam " + pendingOrders + " pedidos";
-            deliveryResultText.text = "PEDIDO ENTREGUE! - " + remaining
-                + "\n" + (timeExpired ? "Entregue com atraso" : "Entregue dentro do prazo")
-                + "\nCusto do trecho: R$ " + deliveryCost.ToString("0.00")
-                + " | CO2: " + orderCO2.ToString("0") + " g"
+            savedDeliverySummary = heading + "PEDIDO ENTREGUE"
+                + "\n\n" + (timeExpired ? "Entregue com atraso" : "Entregue dentro do prazo")
+                + "\n" + remaining
+                + "\n\nCusto do trecho: R$ " + deliveryCost.ToString("0.00")
+                + "\nCO2 do trecho: " + orderCO2.ToString("0") + " g"
                 + "\nLucro deste pedido: R$ " + orderProfit.ToString("0.00");
             if (!string.IsNullOrEmpty(lastEnvironmentalResult))
-                deliveryResultText.text += "\n" + lastEnvironmentalResult;
+                savedDeliverySummary += "\n\n" + lastEnvironmentalResult;
         }
         else
         {
-            deliveryResultText.text = "CARGA CONCLUÍDA! - " + ordersInBatch
-                + (ordersInBatch == 1 ? " pedido entregue" : " pedidos entregues")
-                + "\n" + (batchLateOrders == 0 ? "Entregue dentro do prazo"
+            savedDeliverySummary = heading + "CARGA CONCLUÍDA"
+                + "\n\nPedidos entregues: " + ordersInBatch
+                + "\n" + (batchLateOrders == 0 ? "Todos dentro do prazo"
                     : "Pedidos com atraso: " + batchLateOrders + "/" + ordersInBatch)
-                + "\nCusto total: R$ " + batchCost.ToString("0.00")
-                + " | CO2 total: " + batchCO2.ToString("0") + " g"
+                + "\n\nCusto total: R$ " + batchCost.ToString("0.00")
+                + "\nCO2 total: " + batchCO2.ToString("0") + " g"
                 + "\nLucro total da carga: R$ " + batchProfit.ToString("0.00")
-                + "\nVolte ao Centro para pegar novos pedidos.";
+                + (IsPhaseCompleted() ? "\n\nMeta da fase concluída!"
+                    : "\n\nVolte ao Centro para pegar novos pedidos.");
         }
-        if (deliveryResultPanel != null) deliveryResultPanel.SetActive(true);
+        // Não abre o painel nem troca o texto que o jogador estiver lendo.
+        hasUnreadDeliverySummary = true;
+        RefreshDeliverySummaryButton();
     }
 
     void ShowPhaseResult()
@@ -552,12 +599,11 @@ public class DeliveryManager : MonoBehaviour
         if (!phaseStarted || IsPhaseCompleted()) yield break;
         int version = deliveryVersion;
         waitingForNextDelivery = !deliveryActive;
-        yield return new WaitForSeconds(Mathf.Max(1f, deliveryActive ? newDeliveryDelay : cargoSummaryDuration));
-        // Uma espera antiga nao pode esconder o resultado de outra entrega.
+        yield return new WaitForSeconds(Mathf.Max(1f, newDeliveryDelay));
+        // Uma espera antiga não pode alterar o estado de outra entrega.
         if (version != deliveryVersion || IsPhaseCompleted()) yield break;
         waitingForNextDelivery = false;
         if (!deliveryActive && timeUpMessage != null) timeUpMessage.SetActive(false);
-        if (deliveryResultPanel != null) deliveryResultPanel.SetActive(false);
     }
 
     public bool IsDeliveryCompleted() { return deliveryCompleted; }

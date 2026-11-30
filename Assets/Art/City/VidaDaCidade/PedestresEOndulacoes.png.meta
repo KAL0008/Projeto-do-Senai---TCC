@@ -1,0 +1,1208 @@
+fileFormatVersion: 2
+guid: 5211a84eece2cc54c8402511df5818c8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3857156724235754882
+    second: PedestresEOndulacoes_0
+  - first:
+      213: -6412247146834395269
+    second: PedestresEOndulacoes_1
+  - first:
+      213: -5013912644396055354
+    second: PedestresEOndulacoes_2
+  - first:
+      213: 1258495080893939130
+    second: PedestresEOndulacoes_3
+  - first:
+      213: 6938113902634601950
+    second: PedestresEOndulacoes_4
+  - first:
+      213: 1155370484747489171
+    second: PedestresEOndulacoes_5
+  - first:
+      213: 3498446103930695126
+    second: PedestresEOndulacoes_6
+  - first:
+      213: -5869544204698917656
+    second: PedestresEOndulacoes_7
+  - first:
+      213: -3988107651113791849
+    second: PedestresEOndulacoes_8
+  - first:
+      213: -6717364959281730597
+    second: PedestresEOndulacoes_9
+  - first:
+      213: 6540192930612738136
+    second: PedestresEOndulacoes_10
+  - first:
+      213: -9190718775040597916
+    second: PedestresEOndulacoes_11
+  - first:
+      213: -134187753453120769
+    second: PedestresEOndulacoes_12
+  - first:
+      213: 3963808201779877675
+    second: PedestresEOndulacoes_13
+  - first:
+      213: 5259128363613434213
+    second: PedestresEOndulacoes_14
+  - first:
+      213: -1770591912649020838
+    second: PedestresEOndulacoes_15
+  - first:
+      213: 2416727038871050827
+    second: PedestresEOndulacoes_16
+  - first:
+      213: -8340731327079180573
+    second: PedestresEOndulacoes_17
+  - first:
+      213: 6395474530743991955
+    second: PedestresEOndulacoes_18
+  - first:
+      213: -5472702647565104345
+    second: PedestresEOndulacoes_19
+  - first:
+      213: -4163173290270636098
+    second: PedestresEOndulacoes_20
+  - first:
+      213: -7828491250491040481
+    second: PedestresEOndulacoes_21
+  - first:
+      213: 8882118106481883485
+    second: PedestresEOndulacoes_22
+  - first:
+      213: -6295495678925237302
+    second: PedestresEOndulacoes_23
+  - first:
+      213: 9105732395305981532
+    second: PedestresEOndulacoes_24
+  - first:
+      213: 3499047541718253228
+    second: PedestresEOndulacoes_25
+  - first:
+      213: 4619753542551358662
+    second: PedestresEOndulacoes_26
+  - first:
+      213: 6841116287597878388
+    second: PedestresEOndulacoes_27
+  - first:
+      213: 4729538234082408852
+    second: PedestresEOndulacoes_28
+  - first:
+      213: 5249810240130407479
+    second: PedestresEOndulacoes_29
+  - first:
+      213: 4856659640236270747
+    second: PedestresEOndulacoes_30
+  - first:
+      213: 2351147476182767417
+    second: PedestresEOndulacoes_31
+  - first:
+      213: -925546862201960388
+    second: PedestresEOndulacoes_32
+  - first:
+      213: -2121632121318983183
+    second: PedestresEOndulacoes_33
+  - first:
+      213: 3801617067735408991
+    second: PedestresEOndulacoes_34
+  - first:
+      213: -4977354588827193744
+    second: PedestresEOndulacoes_35
+  - first:
+      213: 2845236377907727377
+    second: PedestresEOndulacoes_36
+  - first:
+      213: -724835810907549938
+    second: PedestresEOndulacoes_37
+  - first:
+      213: -1187434559680636488
+    second: PedestresEOndulacoes_38
+  - first:
+      213: 2801011057959943260
+    second: PedestresEOndulacoes_39
+  - first:
+      213: -4607156969822892073
+    second: PedestresEOndulacoes_40
+  - first:
+      213: 8352070151917631011
+    second: PedestresEOndulacoes_41
+  - first:
+      213: -8300582698542275597
+    second: PedestresEOndulacoes_42
+  - first:
+      213: 6867918106998843805
+    second: PedestresEOndulacoes_43
+  - first:
+      213: 8652528146225872570
+    second: PedestresEOndulacoes_44
+  - first:
+      213: -8042615611391803471
+    second: PedestresEOndulacoes_45
+  - first:
+      213: -4750548570360928414
+    second: PedestresEOndulacoes_46
+  - first:
+      213: -869686268627202452
+    second: PedestresEOndulacoes_47
+  - first:
+      213: 4180864327034231918
+    second: PedestresEOndulacoes_48
+  - first:
+      213: -5898768616492259729
+    second: PedestresEOndulacoes_49
+  - first:
+      213: -5481521097715086757
+    second: PedestresEOndulacoes_50
+  - first:
+      213: -6610954512532926367
+    second: PedestresEOndulacoes_51
+  - first:
+      213: -3444976755730022994
+    second: PedestresEOndulacoes_52
+  - first:
+      213: -3081086899340083402
+    second: PedestresEOndulacoes_53
+  - first:
+      213: 6279493706381520241
+    second: PedestresEOndulacoes_54
+  - first:
+      213: -2068415377291747574
+    second: PedestresEOndulacoes_55
+  - first:
+      213: -2310252574253907398
+    second: PedestresEOndulacoes_56
+  - first:
+      213: -5358431948038547413
+    second: PedestresEOndulacoes_57
+  - first:
+      213: -5453352666637831540
+    second: PedestresEOndulacoes_58
+  - first:
+      213: 6103595388968707615
+    second: PedestresEOndulacoes_59
+  - first:
+      213: 3870139073647671570
+    second: PedestresEOndulacoes_60
+  - first:
+      213: 2789882246927689456
+    second: PedestresEOndulacoes_61
+  - first:
+      213: -1807702751033951059
+    second: PedestresEOndulacoes_62
+  - first:
+      213: -1259156047458480600
+    second: PedestresEOndulacoes_63
+  - first:
+      213: 2693360037214849683
+    second: PedestresEOndulacoes_64
+  - first:
+      213: -1111265186594374711
+    second: PedestresEOndulacoes_65
+  - first:
+      213: 6694126530589618904
+    second: PedestresEOndulacoes_66
+  - first:
+      213: -2448816841361349207
+    second: PedestresEOndulacoes_67
+  - first:
+      213: 9187448880084066657
+    second: PedestresEOndulacoes_68
+  - first:
+      213: -931206573761378572
+    second: PedestresEOndulacoes_69
+  - first:
+      213: 5653691454092172554
+    second: PedestresEOndulacoes_70
+  - first:
+      213: 4868479205188385248
+    second: PedestresEOndulacoes_71
+  - first:
+      213: 4686903024624602593
+    second: PedestresEOndulacoes_72
+  - first:
+      213: 2339454797255493349
+    second: PedestresEOndulacoes_73
+  - first:
+      213: 1732151236108674470
+    second: PedestresEOndulacoes_74
+  - first:
+      213: 6058905263617120284
+    second: PedestresEOndulacoes_75
+  - first:
+      213: 7272645636682470861
+    second: PedestresEOndulacoes_76
+  - first:
+      213: -2831534659302192682
+    second: PedestresEOndulacoes_77
+  - first:
+      213: 3823200924055748927
+    second: PedestresEOndulacoes_78
+  - first:
+      213: -1005432502387480276
+    second: PedestresEOndulacoes_79
+  - first:
+      213: 1958887175438583638
+    second: PedestresEOndulacoes_80
+  - first:
+      213: 1884017134658888165
+    second: PedestresEOndulacoes_81
+  - first:
+      213: 3464422497533096602
+    second: PedestresEOndulacoes_82
+  - first:
+      213: 5962043356051985517
+    second: PedestresEOndulacoes_83
+  - first:
+      213: -8275409383948117475
+    second: PedestresEOndulacoes_84
+  - first:
+      213: -427918988623421170
+    second: PedestresEOndulacoes_85
+  - first:
+      213: -679740856866107274
+    second: PedestresEOndulacoes_86
+  - first:
+      213: 1256302393123512256
+    second: PedestresEOndulacoes_87
+  - first:
+      213: 6975968246487536336
+    second: PedestresEOndulacoes_88
+  - first:
+      213: 8410867385086107414
+    second: PedestresEOndulacoes_89
+  - first:
+      213: 7932354132179468672
+    second: PedestresEOndulacoes_90
+  - first:
+      213: -7444626877570331884
+    second: PedestresEOndulacoes_91
+  - first:
+      213: 6206105914550785722
+    second: PedestresEOndulacoes_92
+  - first:
+      213: 2543742399047229256
+    second: PedestresEOndulacoes_93
+  - first:
+      213: 4598360833688210450
+    second: PedestresEOndulacoes_94
+  - first:
+      213: -726294917005267905
+    second: PedestresEOndulacoes_95
+  - first:
+      213: -7422761944838710164
+    second: PedestresEOndulacoes_96
+  - first:
+      213: -2130557583135875131
+    second: PedestresEOndulacoes_97
+  - first:
+      213: -6455095702306124637
+    second: PedestresEOndulacoes_98
+  - first:
+      213: -563697559146036332
+    second: PedestresEOndulacoes_99
+  - first:
+      213: 4928623921612262158
+    second: PedestresEOndulacoes_100
+  - first:
+      213: -4861611791308766971
+    second: PedestresEOndulacoes_101
+  - first:
+      213: 872751277946290899
+    second: PedestresEOndulacoes_102
+  - first:
+      213: -6929012584470625328
+    second: PedestresEOndulacoes_103
+  - first:
+      213: -8795901129524669926
+    second: PedestresEOndulacoes_104
+  - first:
+      213: -253528075789492284
+    second: PedestresEOndulacoes_105
+  - first:
+      213: 1897436176337856753
+    second: PedestresEOndulacoes_106
+  - first:
+      213: -5725252181292484940
+    second: PedestresEOndulacoes_107
+  - first:
+      213: -8563500690112324529
+    second: PedestresEOndulacoes_108
+  - first:
+      213: 4839236545942398829
+    second: PedestresEOndulacoes_109
+  - first:
+      213: 229086895881441114
+    second: PedestresEOndulacoes_110
+  - first:
+      213: -1084218510254597974
+    second: PedestresEOndulacoes_111
+  - first:
+      213: -942470850816139173
+    second: PedestresEOndulacoes_112
+  - first:
+      213: 4245269837189272718
+    second: PedestresEOndulacoes_113
+  - first:
+      213: -6810534472430789816
+    second: PedestresEOndulacoes_114
+  - first:
+      213: -8775603935345204972
+    second: PedestresEOndulacoes_115
+  - first:
+      213: -8038997279147542332
+    second: PedestresEOndulacoes_116
+  - first:
+      213: 2188884536355582141
+    second: PedestresEOndulacoes_117
+  - first:
+      213: -5257831058449285974
+    second: PedestresEOndulacoes_118
+  - first:
+      213: -5949825243386677664
+    second: PedestresEOndulacoes_119
+  - first:
+      213: 6741348586988397526
+    second: PedestresEOndulacoes_120
+  - first:
+      213: 6608462381937893961
+    second: PedestresEOndulacoes_121
+  - first:
+      213: -21383054746440813
+    second: PedestresEOndulacoes_122
+  - first:
+      213: 2796821237009153070
+    second: PedestresEOndulacoes_123
+  - first:
+      213: 770395209474324388
+    second: PedestresEOndulacoes_124
+  - first:
+      213: 1000820386403592832
+    second: PedestresEOndulacoes_125
+  - first:
+      213: -7454125972487092214
+    second: PedestresEOndulacoes_126
+  - first:
+      213: -7052949843333320783
+    second: PedestresEOndulacoes_127
+  - first:
+      213: -8811670304163689940
+    second: PedestresEOndulacoes_128
+  - first:
+      213: -5163438864030921086
+    second: PedestresEOndulacoes_129
+  - first:
+      213: 3382549142928154438
+    second: PedestresEOndulacoes_130
+  - first:
+      213: 7398545716844970884
+    second: PedestresEOndulacoes_131
+  - first:
+      213: 3433960543357638023
+    second: PedestresEOndulacoes_132
+  - first:
+      213: 7063395321597540199
+    second: PedestresEOndulacoes_133
+  - first:
+      213: 2053185132276638217
+    second: PedestresEOndulacoes_134
+  - first:
+      213: -3990708476712046930
+    second: PedestresEOndulacoes_135
+  - first:
+      213: 4058175397906496438
+    second: PedestresEOndulacoes_136
+  - first:
+      213: -4617410989033583781
+    second: PedestresEOndulacoes_137
+  - first:
+      213: 4477113752623268332
+    second: PedestresEOndulacoes_138
+  - first:
+      213: -4484269388374823671
+    second: PedestresEOndulacoes_139
+  - first:
+      213: 7111521642651834102
+    second: PedestresEOndulacoes_140
+  - first:
+      213: 3156271133507623380
+    second: PedestresEOndulacoes_141
+  - first:
+      213: -7612202712474201968
+    second: PedestresEOndulacoes_142
+  - first:
+      213: -7981931849759319810
+    second: PedestresEOndulacoes_143
+  - first:
+      213: -6972979200717615763
+    second: PedestresEOndulacoes_144
+  - first:
+      213: 7739301203500807244
+    second: PedestresEOndulacoes_145
+  - first:
+      213: 4381026576084160797
+    second: PedestresEOndulacoes_146
+  - first:
+      213: 804078121809555490
+    second: PedestresEOndulacoes_147
+  - first:
+      213: 8485798344151705494
+    second: PedestresEOndulacoes_148
+  - first:
+      213: 8083180589305369731
+    second: PedestresEOndulacoes_149
+  - first:
+      213: -172672954248638957
+    second: PedestresEOndulacoes_150
+  - first:
+      213: 3526691345765028918
+    second: PedestresEOndulacoes_151
+  - first:
+      213: -8232215014618983139
+    second: PedestresEOndulacoes_152
+  - first:
+      213: -1005515695561805663
+    second: PedestresEOndulacoes_153
+  - first:
+      213: -8188936712012179241
+    second: PedestresEOndulacoes_154
+  - first:
+      213: 2419999624215469601
+    second: PedestresEOndulacoes_155
+  - first:
+      213: -2877718362892010386
+    second: PedestresEOndulacoes_156
+  - first:
+      213: 4520332405442443742
+    second: PedestresEOndulacoes_157
+  - first:
+      213: 7858459891015891923
+    second: PedestresEOndulacoes_158
+  - first:
+      213: 4958718387675421781
+    second: PedestresEOndulacoes_159
+  - first:
+      213: 5254461826533150920
+    second: PedestresEOndulacoes_160
+  - first:
+      213: -7629940690254191867
+    second: PedestresEOndulacoes_161
+  - first:
+      213: -6957350339759480787
+    second: PedestresEOndulacoes_162
+  - first:
+      213: 6898346841862147647
+    second: PedestresEOndulacoes_163
+  - first:
+      213: -2044556774314975557
+    second: PedestresEOndulacoes_164
+  - first:
+      213: 2505541035607504204
+    second: PedestresEOndulacoes_165
+  - first:
+      213: 3340842910093027719
+    second: PedestresEOndulacoes_166
+  - first:
+      213: -3470075272297591286
+    second: PedestresEOndulacoes_167
+  - first:
+      213: 1824767479894065435
+    second: PedestresEOndulacoes_168
+  - first:
+      213: -6348683922191482753
+    second: PedestresEOndulacoes_169
+  - first:
+      213: 8683021027965318923
+    second: PedestresEOndulacoes_170
+  - first:
+      213: 5815413497510882115
+    second: PedestresEOndulacoes_171
+  - first:
+      213: -5319454262941841116
+    second: PedestresEOndulacoes_172
+  - first:
+      213: -5956290749493881030
+    second: PedestresEOndulacoes_173
+  - first:
+      213: -5259870892146342281
+    second: PedestresEOndulacoes_174
+  - first:
+      213: 5290412640968342107
+    second: PedestresEOndulacoes_175
+  - first:
+      213: 7079710782700414396
+    second: PedestresEOndulacoes_176
+  - first:
+      213: -3039684958970813237
+    second: PedestresEOndulacoes_177
+  - first:
+      213: -1556397602486377560
+    second: PedestresEOndulacoes_178
+  - first:
+      213: 2402031773034237282
+    second: PedestresEOndulacoes_179
+  - first:
+      213: 927483427718021034
+    second: PedestresEOndulacoes_180
+  - first:
+      213: -4316317002921704917
+    second: PedestresEOndulacoes_181
+  - first:
+      213: 3459426796757789341
+    second: PedestresEOndulacoes_182
+  - first:
+      213: -4627365149485059321
+    second: PedestresEOndulacoes_183
+  - first:
+      213: 6698783730720980295
+    second: PedestresEOndulacoes_184
+  - first:
+      213: 8260988420322293180
+    second: PedestresEOndulacoes_185
+  - first:
+      213: 3931872460548165249
+    second: PedestresEOndulacoes_186
+  - first:
+      213: 6067739047588999186
+    second: PedestresEOndulacoes_187
+  - first:
+      213: -1313241716822662564
+    second: PedestresEOndulacoes_188
+  - first:
+      213: -2046061024832495528
+    second: PedestresEOndulacoes_189
+  - first:
+      213: 2858964804639619490
+    second: PedestresEOndulacoes_190
+  - first:
+      213: 839182438607527740
+    second: PedestresEOndulacoes_191
+  - first:
+      213: -2251213559953578148
+    second: PedestresEOndulacoes_192
+  - first:
+      213: -4447274371429671730
+    second: PedestresEOndulacoes_193
+  - first:
+      213: 9194652378125265395
+    second: PedestresEOndulacoes_194
+  - first:
+      213: 2198247141483967625
+    second: PedestresEOndulacoes_195
+  - first:
+      213: -3215704993205452403
+    second: PedestresEOndulacoes_196
+  - first:
+      213: 3747949219753785305
+    second: PedestresEOndulacoes_197
+  - first:
+      213: 2393160932128773413
+    second: PedestresEOndulacoes_198
+  - first:
+      213: -9087162988348038071
+    second: PedestresEOndulacoes_199
+  - first:
+      213: 6540121778774186322
+    second: PedestresEOndulacoes_200
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pedestre_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1121
+        width: 280
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1bbe99f88f269341aa1fd419b9dccc1
+      internalID: -1229329362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_0_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1121
+        width: 281
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4294b740c8296ab429911f61077ac39d
+      internalID: 1275220626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_0_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 1121
+        width: 280
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68cfaf18a3ce2124e953b5987dac673c
+      internalID: 480459109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_0_3
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 1121
+        width: 281
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 648b6fdb86249324fb4d8e95e21a408a
+      internalID: -848336525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 841
+        width: 280
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a4f917bbcef8ed4fba6022f46378005
+      internalID: 1425100985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_1_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 841
+        width: 281
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d2dfb837512d774b9de5ab30317c945
+      internalID: 1899139878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_1_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 841
+        width: 280
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b87958e3111817940b0aec4ab32a2703
+      internalID: 276890629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_1_3
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 841
+        width: 281
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23fde051af00f6d47abe14a6f776c70d
+      internalID: 1751774932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 280
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ae82532beab9064b99c17c997e8eabe
+      internalID: 1680438891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_2_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 560
+        width: 281
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f9f4f8d3eaa7cf4c8748a2c37bfe49e
+      internalID: -348721354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_2_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 560
+        width: 280
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 532c87463cdc3f544a39626d7235fcbc
+      internalID: 993865521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_2_3
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 560
+        width: 281
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f4f502fd56355941ad08940e3e7ae80
+      internalID: -1828989959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 280
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b85b7ce886b016a47adda1131a62c5ed
+      internalID: -1643894963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_3_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 280
+        width: 281
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae2a2052c10018043a00f17e09c403e2
+      internalID: -1397200751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_3_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 280
+        width: 280
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4d48cb7fc8b0464a85746df69a7ce97
+      internalID: -801740719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pedestre_3_3
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 280
+        width: 281
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b62573946a55c7b4fb06757ea936c30c
+      internalID: 1079344792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ondulacao_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 280
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94b40bb935371cc49b6c5f9a3cd6f785
+      internalID: -1108562712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ondulacao_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 0
+        width: 281
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90e4bc224aa6d954a85407e5891921d2
+      internalID: -842703053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ondulacao_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 0
+        width: 280
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df1bd04c7fb2ff548bd575a4d758766f
+      internalID: 1790334443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ondulacao_3
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 0
+        width: 281
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18a5e6e7e8c8b0d40bf89388be4bc7ae
+      internalID: -1991283520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c0e11e8959eb15c41b82bcb287ede493
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ondulacao_0: -1108562712
+      Ondulacao_1: -842703053
+      Ondulacao_2: 1790334443
+      Ondulacao_3: -1991283520
+      Pedestre_0_0: -1229329362
+      Pedestre_0_1: 1275220626
+      Pedestre_0_2: 480459109
+      Pedestre_0_3: -848336525
+      Pedestre_1_0: 1425100985
+      Pedestre_1_1: 1899139878
+      Pedestre_1_2: 276890629
+      Pedestre_1_3: 1751774932
+      Pedestre_2_0: 1680438891
+      Pedestre_2_1: -348721354
+      Pedestre_2_2: 993865521
+      Pedestre_2_3: -1828989959
+      Pedestre_3_0: -1643894963
+      Pedestre_3_1: -1397200751
+      Pedestre_3_2: -801740719
+      Pedestre_3_3: 1079344792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

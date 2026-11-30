@@ -1,0 +1,26 @@
+UrbanLink Flow — gravações ambientes
+Substituição em 02/11/2026. Licenças verificadas nas páginas dos autores.
+
+UrbanDistant.wav
+Obra: High Street Evening Traffic
+Autor: Colonnades
+Fonte: https://freesound.org/people/Colonnades/sounds/805343/
+Mídia pública utilizada: https://cdn.freesound.org/previews/805/805343_11666191-hq.mp3
+Licença: Creative Commons Zero 1.0 (CC0)
+Licença: https://creativecommons.org/publicdomain/zero/1.0/
+
+ParkBirds.wav
+Obra: Bird Park Ambience
+Autor: nick121087
+Fonte: https://freesound.org/people/nick121087/sounds/234315/
+Mídia pública utilizada: https://cdn.freesound.org/previews/234/234315_3840537-hq.mp3
+Licença: Creative Commons Zero 1.0 (CC0)
+Licença: https://creativecommons.org/publicdomain/zero/1.0/
+
+Adaptações: trechos das gravações, conversão mono PCM 16 bits/22050 Hz,
+remoção de offset DC, ajuste de nível e sobreposição de 2 segundos para repetição.
+Duração resultante: 38 segundos por faixa. Não são os arquivos WAV originais;
+a fonte utilizada foi o MP3 de alta qualidade disponibilizado publicamente.
+Sem saturação digital. Os arquivos .meta e os nomes de Resources foram preservados.
+Volume, pausa, redução durante alertas e silenciar continuam controlados por CityAmbience.
+As faixas sintetizadas anteriores foram substituídas.

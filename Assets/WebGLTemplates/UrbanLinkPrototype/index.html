@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>UrbanLink Flow — Protótipo {{{ PRODUCT_VERSION }}}</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    body { background: #29118c; color: #f9fbfe; font-family: Arial, sans-serif; display: grid; grid-template-rows: 44px 1fr; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; }
+    h1 { margin: 0; font-size: 15px; }
+    .badge { color: #b2d925; font-size: 12px; margin-left: 10px; }
+    button { color: #f9fbfe; background: #320f8f; border: 1px solid #f9fbfe80; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #b2d925; }
+    main { display: flex; justify-content: center; align-items: center; min-height: 0; }
+    #game { width: min(100vw, calc((100dvh - 44px) * 16 / 9)); aspect-ratio: 16 / 9; position: relative; background: #29118c; }
+    #game:fullscreen { width: 100vw; height: 100dvh; display: flex; align-items: center; justify-content: center; background: #29118c; }
+    #game:fullscreen canvas { width: min(100vw, calc(100dvh * 16 / 9)); height: min(100dvh, calc(100vw * 9 / 16)); }
+    canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #29118c; }
+    progress { width: min(300px, 80%); height: 12px; accent-color: #b2d925; }
+    small { margin-top: 14px; color: #f9fbfedd; max-width: 430px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UrbanLink Flow <span class="badge">Protótipo {{{ PRODUCT_VERSION }}}</span></h1>
+    <button id="fullscreen" type="button">Tela cheia</button>
+  </header>
+  <main>
+    <section id="game" aria-label="UrbanLink Flow">
+      <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="0" aria-label="Jogo de gestão de logística urbana"></canvas>
+      <div id="loading" role="status">
+        <p id="status">Carregando protótipo…</p>
+        <progress id="progress" max="1" value="0" aria-label="Carregamento"></progress>
+        <button id="retry" type="button" hidden>Tentar novamente</button>
+        <small>Versão em desenvolvimento. Conteúdo e balanceamento podem mudar.<br>Recomendado para computador com mouse e teclado.</small>
+      </div>
+    </section>
+  </main>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const progressBar = document.getElementById("progress");
+    const retry = document.getElementById("retry");
+    let startupFailed = false;
+    function showStartupError(error) {
+      startupFailed = true;
+      loading.hidden = false;
+      loading.setAttribute("role", "alert");
+      progressBar.hidden = true;
+      retry.hidden = false;
+      document.getElementById("status").textContent = "Não foi possível carregar o jogo. Confira sua conexão e tente novamente.";
+      console.error(error);
+    }
+    retry.addEventListener("click", () => window.location.reload());
+    document.getElementById("fullscreen").addEventListener("click", () => {
+      const game = document.getElementById("game");
+      if (game.requestFullscreen) game.requestFullscreen().catch(() => {});
+      canvas.focus();
+    });
+    async function startGame() {
+      await new Promise((resolve, reject) => {
+        const loader = document.createElement("script");
+        loader.src = "Build/{{{ LOADER_FILENAME }}}?build=__URBANLINK_BUILD_HASH__";
+        loader.onload = resolve;
+        loader.onerror = () => reject(new Error("Falha ao baixar o carregador do jogo."));
+        document.body.appendChild(loader);
+      });
+      if (typeof createUnityInstance !== "function") throw new Error("Carregador do jogo inválido.");
+      return createUnityInstance(canvas, {
+      arguments: [],
+#if PROGRESSIVE_ASSET_LOADING
+      primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+      secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+      dataUrl: "Build/{{{ DATA_FILENAME }}}?build=__URBANLINK_BUILD_HASH__",
+#endif
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}?build=__URBANLINK_BUILD_HASH__",
+#if USE_WASM
+      codeUrl: "Build/{{{ CODE_FILENAME }}}?build=__URBANLINK_BUILD_HASH__",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      autoSyncPersistentDataPath: true,
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: "UrbanLink Flow",
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner: (message, type) => {
+        if (type === "error") {
+          showStartupError(message);
+        } else console.warn(message);
+      }
+      }, progress => { progressBar.value = progress; });
+    }
+    startGame()
+    .then(instance => {
+      if (startupFailed) return;
+      loading.hidden = true;
+      canvas.focus();
+    }).catch(showStartupError);
+  </script>
+</body>
+</html>

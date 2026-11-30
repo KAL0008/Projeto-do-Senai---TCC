@@ -1,0 +1,472 @@
+fileFormatVersion: 2
+guid: 9881dcff100997a4bb8bf2c5b256bd6f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3578355940183108537
+    second: CasasComJardins_0
+  - first:
+      213: 7658654899527546444
+    second: CasasComJardins_1
+  - first:
+      213: -5690831170990231154
+    second: CasasComJardins_2
+  - first:
+      213: -7406541172890841436
+    second: CasasComJardins_3
+  - first:
+      213: 7193571538731499938
+    second: CasasComJardins_4
+  - first:
+      213: 4221230581236423316
+    second: CasasComJardins_5
+  - first:
+      213: 662693295035154087
+    second: CasasComJardins_6
+  - first:
+      213: 1197425143355575267
+    second: CasasComJardins_7
+  - first:
+      213: -895212292771905265
+    second: CasasComJardins_8
+  - first:
+      213: 4126629724096525205
+    second: CasasComJardins_9
+  - first:
+      213: -2943354458572551617
+    second: CasasComJardins_10
+  - first:
+      213: 4695861050125903481
+    second: CasasComJardins_11
+  - first:
+      213: -2558896213570469673
+    second: CasasComJardins_12
+  - first:
+      213: 3298641400451723184
+    second: CasasComJardins_13
+  - first:
+      213: 456304645335908273
+    second: CasasComJardins_14
+  - first:
+      213: 1714078390193588120
+    second: CasasComJardins_15
+  - first:
+      213: -1025771760713357871
+    second: CasasComJardins_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Casa_0_0
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 1086
+        width: 270
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f1fec33ae616b38b91f312977506274
+      internalID: -1772365369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_0_1
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 1086
+        width: 295
+        height: 279
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97cf40df5bf2a25b527c65431d189f98
+      internalID: -476727520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_0_2
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 1086
+        width: 309
+        height: 266
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0b7985e11e941e900b5260a87fbf44c
+      internalID: 2032958902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_1_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 409
+        width: 278
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc434a8c0f75e8627caea16926d2679e
+      internalID: -673934714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_1_1
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 409
+        width: 297
+        height: 268
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f9c06792fa7f9127bf46ac055b4f16b
+      internalID: 862024075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_1_2
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 409
+        width: 312
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c310f4f41b7d1c5cebc89186022b41
+      internalID: -769393669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_2_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 739
+        width: 273
+        height: 347
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e082a4ce78144c3a538a51fb844576ac
+      internalID: -874980000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_2_1
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 738
+        width: 295
+        height: 348
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f22b7e2eda0724ed44266d2cba9c0829
+      internalID: 115731873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_2_2
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 738
+        width: 311
+        height: 348
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ff2498dded74ceeed9d23fcf34a6bbc
+      internalID: -365941412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_3_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 75
+        width: 295
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b54b27bb5c3d7dcf8c32e895106aabe8
+      internalID: -1467428077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_3_1
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 74
+        width: 337
+        height: 276
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a88a436917c24630ff383dc6f19643a7
+      internalID: -1426776425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casa_3_2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 74
+        width: 316
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4420ec91a1d558b18cb92d2aad635d54
+      internalID: -1494108644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 63d1c6879e51e7a4a9e0dbec1b6229b3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Casa_0_0: -1772365369
+      Casa_0_1: -476727520
+      Casa_0_2: 2032958902
+      Casa_1_0: -673934714
+      Casa_1_1: 862024075
+      Casa_1_2: -769393669
+      Casa_2_0: -874980000
+      Casa_2_1: 115731873
+      Casa_2_2: -365941412
+      Casa_3_0: -1467428077
+      Casa_3_1: -1426776425
+      Casa_3_2: -1494108644
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: UrbanArchitecture5
+  assetBundleName: 
+  assetBundleVariant: 

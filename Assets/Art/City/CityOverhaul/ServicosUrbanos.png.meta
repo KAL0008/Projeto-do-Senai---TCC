@@ -1,0 +1,460 @@
+fileFormatVersion: 2
+guid: 2f4a439e18c61b14f9a1a7908365cacc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7403232909005053138
+    second: ServicosUrbanos_0
+  - first:
+      213: 2075590880566040397
+    second: ServicosUrbanos_1
+  - first:
+      213: -2625155465649762609
+    second: ServicosUrbanos_2
+  - first:
+      213: 5301108485302123126
+    second: ServicosUrbanos_3
+  - first:
+      213: -9208217655837018180
+    second: ServicosUrbanos_4
+  - first:
+      213: -4702020403711433940
+    second: ServicosUrbanos_5
+  - first:
+      213: 3190597885865326698
+    second: ServicosUrbanos_6
+  - first:
+      213: 7414320579290285154
+    second: ServicosUrbanos_7
+  - first:
+      213: -5779311131205935846
+    second: ServicosUrbanos_8
+  - first:
+      213: -3917217560126345023
+    second: ServicosUrbanos_9
+  - first:
+      213: -8017943107658216175
+    second: ServicosUrbanos_10
+  - first:
+      213: -9010893388169008498
+    second: ServicosUrbanos_11
+  - first:
+      213: -8328984971701290575
+    second: ServicosUrbanos_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ServicoUrbano_0_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1086
+        width: 321
+        height: 329
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e1258efc43ce1864b1e001d463cb498
+      internalID: -600641155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_0_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 1086
+        width: 320
+        height: 327
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cebc172c5ccd9d7536856cdad98f52a6
+      internalID: 1397854675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_0_2
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1086
+        width: 321
+        height: 328
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 426be5cb931aea5882147cab8d61d49c
+      internalID: -1874733707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_1_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 737
+        width: 325
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6175ee79fd771e1a42fa8f0d4868bfe
+      internalID: -2034526654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_1_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 737
+        width: 324
+        height: 322
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10a1cffd51c22825e999963a864c017b
+      internalID: 503353734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_1_2
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 737
+        width: 325
+        height: 327
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c2e62c1cc25923a8cedd89bc531594
+      internalID: 168171498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_2_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 379
+        width: 321
+        height: 326
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a85b7b50fb5a59d4183fe8b1ad0b80
+      internalID: -228182554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_2_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 379
+        width: 320
+        height: 326
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eba2d979b8715bfb1911aebf49ad4df
+      internalID: -1117396763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_2_2
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 379
+        width: 321
+        height: 326
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e79265cca216a6f2efcfacf7c9bd126
+      internalID: -1506129973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_3_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 17
+        width: 325
+        height: 325
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddac9a3937085051f3efa1821afdd24b
+      internalID: -1727702152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_3_1
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 18
+        width: 323
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80d389999d475716724f0a6b7c7e36a5
+      internalID: 1320406357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ServicoUrbano_3_2
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 17
+        width: 325
+        height: 329
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5fc80106b9f81cc9090f859778c1501
+      internalID: -1955620462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f0c1043b44a625c4fa03830a113ece07
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ServicoUrbano_0_0: -600641155
+      ServicoUrbano_0_1: 1397854675
+      ServicoUrbano_0_2: -1874733707
+      ServicoUrbano_1_0: -2034526654
+      ServicoUrbano_1_1: 503353734
+      ServicoUrbano_1_2: 168171498
+      ServicoUrbano_2_0: -228182554
+      ServicoUrbano_2_1: -1117396763
+      ServicoUrbano_2_2: -1506129973
+      ServicoUrbano_3_0: -1727702152
+      ServicoUrbano_3_1: 1320406357
+      ServicoUrbano_3_2: -1955620462
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: UrbanServices1
+  assetBundleName: 
+  assetBundleVariant: 

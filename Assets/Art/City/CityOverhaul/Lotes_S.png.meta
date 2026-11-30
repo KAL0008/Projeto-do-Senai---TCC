@@ -1,0 +1,692 @@
+fileFormatVersion: 2
+guid: 236caf8d10b06694db437e99b10c5d4e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2783039743681472462
+    second: Lotes_S_0
+  - first:
+      213: -3136235533400085448
+    second: Lotes_S_1
+  - first:
+      213: -578545691863230481
+    second: Lotes_S_2
+  - first:
+      213: 6077280582327014947
+    second: Lotes_S_3
+  - first:
+      213: 8199270405802508255
+    second: Lotes_S_4
+  - first:
+      213: -3897238967836430912
+    second: Lotes_S_5
+  - first:
+      213: 6102366909004451413
+    second: Lotes_S_6
+  - first:
+      213: -8452021550712633564
+    second: Lotes_S_7
+  - first:
+      213: 6452136652275919878
+    second: Lotes_S_8
+  - first:
+      213: 7319053678830631769
+    second: Lotes_S_9
+  - first:
+      213: -592116095926459838
+    second: Lotes_S_10
+  - first:
+      213: -2742927432256654751
+    second: Lotes_S_11
+  - first:
+      213: -4618343748912966342
+    second: Lotes_S_12
+  - first:
+      213: 6015178872330602513
+    second: Lotes_S_13
+  - first:
+      213: 8712443685052660768
+    second: Lotes_S_14
+  - first:
+      213: -5274926013298790865
+    second: Lotes_S_15
+  - first:
+      213: -6016370629925817770
+    second: Lotes_S_16
+  - first:
+      213: 655254040952558810
+    second: Lotes_S_17
+  - first:
+      213: 7396732429741935724
+    second: Lotes_S_18
+  - first:
+      213: 7940417101617067913
+    second: Lotes_S_19
+  - first:
+      213: -8392850277798571312
+    second: Lotes_S_20
+  - first:
+      213: 4762901328875917398
+    second: Lotes_S_21
+  - first:
+      213: -9025688850981763886
+    second: Lotes_S_22
+  - first:
+      213: -4651110038350900995
+    second: Lotes_S_23
+  - first:
+      213: -5938434068906386963
+    second: Lotes_S_24
+  - first:
+      213: 4910580912966279939
+    second: Lotes_S_25
+  - first:
+      213: -3804386088101852586
+    second: Lotes_S_26
+  - first:
+      213: 7654905393842344266
+    second: Lotes_S_27
+  - first:
+      213: 3276031607386562520
+    second: Lotes_S_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Lote_00
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 1133
+        width: 192
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15bb1b1eef7083f2b3f0bb9c9ce8763c
+      internalID: 645038149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_01
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1131
+        width: 201
+        height: 223
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 558fe2a7f1bf170b2f09c6bf09b0f7c5
+      internalID: 1761149988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_02
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 1132
+        width: 191
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c4df7a503608cb37f3ab44ffbd9fb2e
+      internalID: -1886787292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_03
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 1131
+        width: 229
+        height: 233
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 378676396f703865d71e1568693f1451
+      internalID: 2122197510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_04
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 888
+        width: 193
+        height: 222
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c2b7a352583f0f4eae92064170aa2f7
+      internalID: -1162808606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_05
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 888
+        width: 199
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113dc1eeb02bf6d341cc0b6e34aaadad
+      internalID: 448075905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_06
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 887
+        width: 229
+        height: 234
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c2e860b1472e20721685dac4337436
+      internalID: 2031408320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_07
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 887
+        width: 211
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f56da4fe8fed8dbca948050d5eda1f7b
+      internalID: 134171988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_08
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 622
+        width: 232
+        height: 251
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93ad08e180582a64cc8326d7473c069b
+      internalID: 1977800437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_09
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 624
+        width: 199
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d580562a71a6eef31874bf0b7aaa2ce
+      internalID: -1233459620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_10
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 625
+        width: 213
+        height: 234
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 570d2fdd2e24b3682361bc472522e6ac
+      internalID: 1844550611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_11
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 626
+        width: 202
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f2f2d6bfe958bdeb106c53f19c9ca10
+      internalID: -459498081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_12
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 374
+        width: 178
+        height: 223
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f711a0db82168d8ef88b70fc7a9bce4
+      internalID: -1926413839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_13
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 372
+        width: 224
+        height: 233
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea73819b726ef05316e6c5c3b7f6637
+      internalID: 968735512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_14
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 371
+        width: 238
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7866cb369fd50194db28e99e66f736b
+      internalID: -1258294877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_15
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 370
+        width: 200
+        height: 234
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dcc8e5b5559dd3010aa69dfbdae8404
+      internalID: -361471282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_16
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 52
+        width: 244
+        height: 306
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 814a37ff6faa71382ed204bd182609de
+      internalID: -1147640315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_17
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 53
+        width: 235
+        height: 294
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05bae705d33787f5566857532f4e05e6
+      internalID: -1028199090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_18
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 52
+        width: 265
+        height: 297
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94aba3374a5aa3785ad4692bcb09a826
+      internalID: 2075431332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lote_19
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 53
+        width: 255
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d15e788fd0237e57f03a9252868b037e
+      internalID: 1351263111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 14756115ef43cac4cae807503d6b4976
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Lote_00: 645038149
+      Lote_01: 1761149988
+      Lote_02: -1886787292
+      Lote_03: 2122197510
+      Lote_04: -1162808606
+      Lote_05: 448075905
+      Lote_06: 2031408320
+      Lote_07: 134171988
+      Lote_08: 1977800437
+      Lote_09: -1233459620
+      Lote_10: 1844550611
+      Lote_11: -459498081
+      Lote_12: -1926413839
+      Lote_13: 968735512
+      Lote_14: -1258294877
+      Lote_15: -361471282
+      Lote_16: -1147640315
+      Lote_17: -1028199090
+      Lote_18: 2075431332
+      Lote_19: 1351263111
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

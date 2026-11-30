@@ -1,0 +1,868 @@
+fileFormatVersion: 2
+guid: 13b76e8bce2d13d47ad6484cc8119c5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7159596098629357136
+    second: VeiculosUrbanos_0
+  - first:
+      213: -6378015890483521783
+    second: VeiculosUrbanos_1
+  - first:
+      213: 6282391103273050987
+    second: VeiculosUrbanos_2
+  - first:
+      213: -5169243483178358875
+    second: VeiculosUrbanos_3
+  - first:
+      213: 1418948872387031473
+    second: VeiculosUrbanos_4
+  - first:
+      213: -2919797758243638521
+    second: VeiculosUrbanos_5
+  - first:
+      213: 2728965825205355192
+    second: VeiculosUrbanos_6
+  - first:
+      213: -4827097215342904615
+    second: VeiculosUrbanos_7
+  - first:
+      213: -7358275763046914338
+    second: VeiculosUrbanos_8
+  - first:
+      213: 4503903188607739255
+    second: VeiculosUrbanos_9
+  - first:
+      213: 4189139047714489073
+    second: VeiculosUrbanos_10
+  - first:
+      213: -9168345371269445196
+    second: VeiculosUrbanos_11
+  - first:
+      213: -6692648644128169280
+    second: VeiculosUrbanos_12
+  - first:
+      213: -418117063260155441
+    second: VeiculosUrbanos_13
+  - first:
+      213: 2845807185112137603
+    second: VeiculosUrbanos_14
+  - first:
+      213: -6978118692367477130
+    second: VeiculosUrbanos_15
+  - first:
+      213: 5008632262858236493
+    second: VeiculosUrbanos_16
+  - first:
+      213: 8461081523979821491
+    second: VeiculosUrbanos_17
+  - first:
+      213: -1048256728044065660
+    second: VeiculosUrbanos_18
+  - first:
+      213: -7193216509966592133
+    second: VeiculosUrbanos_19
+  - first:
+      213: -4645347981157233886
+    second: VeiculosUrbanos_20
+  - first:
+      213: 3507635096131405944
+    second: VeiculosUrbanos_21
+  - first:
+      213: 2117850849008562061
+    second: VeiculosUrbanos_22
+  - first:
+      213: -2328053176470012359
+    second: VeiculosUrbanos_23
+  - first:
+      213: -3508513692829510504
+    second: VeiculosUrbanos_24
+  - first:
+      213: 6463998329652560250
+    second: VeiculosUrbanos_25
+  - first:
+      213: -8786132544338853577
+    second: VeiculosUrbanos_26
+  - first:
+      213: 158121263944426541
+    second: VeiculosUrbanos_27
+  - first:
+      213: 1810520133451367549
+    second: VeiculosUrbanos_28
+  - first:
+      213: -6523726982027146697
+    second: VeiculosUrbanos_29
+  - first:
+      213: 1262709344892359568
+    second: VeiculosUrbanos_30
+  - first:
+      213: -276189692239073081
+    second: VeiculosUrbanos_31
+  - first:
+      213: 3102280312947975055
+    second: VeiculosUrbanos_32
+  - first:
+      213: 269896853401659812
+    second: VeiculosUrbanos_33
+  - first:
+      213: 8547873508729078354
+    second: VeiculosUrbanos_34
+  - first:
+      213: 8750044238223461304
+    second: VeiculosUrbanos_35
+  - first:
+      213: 2806731993767084228
+    second: VeiculosUrbanos_36
+  - first:
+      213: 8428220882239848833
+    second: VeiculosUrbanos_37
+  - first:
+      213: 5148106096669671432
+    second: VeiculosUrbanos_38
+  - first:
+      213: -8078423274616467408
+    second: VeiculosUrbanos_39
+  - first:
+      213: 8529688674121173668
+    second: VeiculosUrbanos_40
+  - first:
+      213: 2306468745883321219
+    second: VeiculosUrbanos_41
+  - first:
+      213: -9148380943826359684
+    second: VeiculosUrbanos_42
+  - first:
+      213: -6843165816333794452
+    second: VeiculosUrbanos_43
+  - first:
+      213: -8410777186113697785
+    second: VeiculosUrbanos_44
+  - first:
+      213: 8660117098793681492
+    second: VeiculosUrbanos_45
+  - first:
+      213: -5972454148170226164
+    second: VeiculosUrbanos_46
+  - first:
+      213: -2339135444232744358
+    second: VeiculosUrbanos_47
+  - first:
+      213: -6756936202480580424
+    second: VeiculosUrbanos_48
+  - first:
+      213: 4558095784194991318
+    second: VeiculosUrbanos_49
+  - first:
+      213: -3668842838889764515
+    second: VeiculosUrbanos_50
+  - first:
+      213: -4424273352767682952
+    second: VeiculosUrbanos_51
+  - first:
+      213: 8430992699944016914
+    second: VeiculosUrbanos_52
+  - first:
+      213: -3733264431512029430
+    second: VeiculosUrbanos_53
+  - first:
+      213: -4363864085377200172
+    second: VeiculosUrbanos_54
+  - first:
+      213: 6911349746497664138
+    second: VeiculosUrbanos_55
+  - first:
+      213: 2667148865543504418
+    second: VeiculosUrbanos_56
+  - first:
+      213: -4919777220882378789
+    second: VeiculosUrbanos_57
+  - first:
+      213: 5552818483156649081
+    second: VeiculosUrbanos_58
+  - first:
+      213: 5332684253435514430
+    second: VeiculosUrbanos_59
+  - first:
+      213: -2048873716257700584
+    second: VeiculosUrbanos_60
+  - first:
+      213: 6553990232539124697
+    second: VeiculosUrbanos_61
+  - first:
+      213: 554435063983491485
+    second: VeiculosUrbanos_62
+  - first:
+      213: 9065281695860784310
+    second: VeiculosUrbanos_63
+  - first:
+      213: -8500942493540146711
+    second: VeiculosUrbanos_64
+  - first:
+      213: 4271982304002329938
+    second: VeiculosUrbanos_65
+  - first:
+      213: -7617812393246362717
+    second: VeiculosUrbanos_66
+  - first:
+      213: 1441294205255613393
+    second: VeiculosUrbanos_67
+  - first:
+      213: 8787455756842554461
+    second: VeiculosUrbanos_68
+  - first:
+      213: 8513308296818426807
+    second: VeiculosUrbanos_69
+  - first:
+      213: 1069409059553367365
+    second: VeiculosUrbanos_70
+  - first:
+      213: -8661628062990768564
+    second: VeiculosUrbanos_71
+  - first:
+      213: 109149167361934666
+    second: VeiculosUrbanos_72
+  - first:
+      213: -6189129213445472269
+    second: VeiculosUrbanos_73
+  - first:
+      213: -7998658195849975008
+    second: VeiculosUrbanos_74
+  - first:
+      213: 4321042857350034495
+    second: VeiculosUrbanos_75
+  - first:
+      213: -4193021175879605745
+    second: VeiculosUrbanos_76
+  - first:
+      213: -3977151662032679075
+    second: VeiculosUrbanos_77
+  - first:
+      213: 7596932678142470081
+    second: VeiculosUrbanos_78
+  - first:
+      213: 6646086551028242315
+    second: VeiculosUrbanos_79
+  - first:
+      213: 2478480088035736508
+    second: VeiculosUrbanos_80
+  - first:
+      213: -2321707401838104507
+    second: VeiculosUrbanos_81
+  - first:
+      213: 2249911183477084144
+    second: VeiculosUrbanos_82
+  - first:
+      213: 1066098734621524057
+    second: VeiculosUrbanos_83
+  - first:
+      213: -3473750279880253650
+    second: VeiculosUrbanos_84
+  - first:
+      213: -2231107105875479576
+    second: VeiculosUrbanos_85
+  - first:
+      213: 3096571865768032373
+    second: VeiculosUrbanos_86
+  - first:
+      213: 703907881889931366
+    second: VeiculosUrbanos_87
+  - first:
+      213: -4618292777405801198
+    second: VeiculosUrbanos_88
+  - first:
+      213: -3297726962451454891
+    second: VeiculosUrbanos_89
+  - first:
+      213: 430592180199774474
+    second: VeiculosUrbanos_90
+  - first:
+      213: -6799772705593342144
+    second: VeiculosUrbanos_91
+  - first:
+      213: -5618079762689992316
+    second: VeiculosUrbanos_92
+  - first:
+      213: 326638983164417825
+    second: VeiculosUrbanos_93
+  - first:
+      213: -6193981384031188182
+    second: VeiculosUrbanos_94
+  - first:
+      213: -9089461798082178745
+    second: VeiculosUrbanos_95
+  - first:
+      213: 5039885971807669521
+    second: VeiculosUrbanos_96
+  - first:
+      213: -3373614499858165148
+    second: VeiculosUrbanos_97
+  - first:
+      213: 7787748300544996193
+    second: VeiculosUrbanos_98
+  - first:
+      213: -330055449040013079
+    second: VeiculosUrbanos_99
+  - first:
+      213: 1868055857500372015
+    second: VeiculosUrbanos_100
+  - first:
+      213: 6157987063236476695
+    second: VeiculosUrbanos_101
+  - first:
+      213: -8404963425834479769
+    second: VeiculosUrbanos_102
+  - first:
+      213: -8959798034546520266
+    second: VeiculosUrbanos_103
+  - first:
+      213: -6554980496548831796
+    second: VeiculosUrbanos_104
+  - first:
+      213: -2045520581315069135
+    second: VeiculosUrbanos_105
+  - first:
+      213: -3677794369407679274
+    second: VeiculosUrbanos_106
+  - first:
+      213: 4449390082129189344
+    second: VeiculosUrbanos_107
+  - first:
+      213: 5422570073110925738
+    second: VeiculosUrbanos_108
+  - first:
+      213: -4404032475219647287
+    second: VeiculosUrbanos_109
+  - first:
+      213: 2635934204559268333
+    second: VeiculosUrbanos_110
+  - first:
+      213: -6658223210952652353
+    second: VeiculosUrbanos_111
+  - first:
+      213: -6303676251367519265
+    second: VeiculosUrbanos_112
+  - first:
+      213: 8491470910358649572
+    second: VeiculosUrbanos_113
+  - first:
+      213: 3540738252722868488
+    second: VeiculosUrbanos_114
+  - first:
+      213: 1679219904478482094
+    second: VeiculosUrbanos_115
+  - first:
+      213: 7630533649266465307
+    second: VeiculosUrbanos_116
+  - first:
+      213: -5068904980945877896
+    second: VeiculosUrbanos_117
+  - first:
+      213: -5002708333197858058
+    second: VeiculosUrbanos_118
+  - first:
+      213: -1722747884291446103
+    second: VeiculosUrbanos_119
+  - first:
+      213: 5907223525105644794
+    second: VeiculosUrbanos_120
+  - first:
+      213: -2938741983214130460
+    second: VeiculosUrbanos_121
+  - first:
+      213: -917208378961461395
+    second: VeiculosUrbanos_122
+  - first:
+      213: -6525500980971188634
+    second: VeiculosUrbanos_123
+  - first:
+      213: 5041889057441973701
+    second: VeiculosUrbanos_124
+  - first:
+      213: -2350453882124646612
+    second: VeiculosUrbanos_125
+  - first:
+      213: 6828731917411259599
+    second: VeiculosUrbanos_126
+  - first:
+      213: -6188247710748917458
+    second: VeiculosUrbanos_127
+  - first:
+      213: 2640463121216930641
+    second: VeiculosUrbanos_128
+  - first:
+      213: -6314326832633203855
+    second: VeiculosUrbanos_129
+  - first:
+      213: 6329017735793361811
+    second: VeiculosUrbanos_130
+  - first:
+      213: 3679900446335760049
+    second: VeiculosUrbanos_131
+  - first:
+      213: 6229317674567586937
+    second: VeiculosUrbanos_132
+  - first:
+      213: -1902120719284266401
+    second: VeiculosUrbanos_133
+  - first:
+      213: 5910571556348389096
+    second: VeiculosUrbanos_134
+  - first:
+      213: 1204771011743534058
+    second: VeiculosUrbanos_135
+  - first:
+      213: -7310456900713745645
+    second: VeiculosUrbanos_136
+  - first:
+      213: 1546216029477351398
+    second: VeiculosUrbanos_137
+  - first:
+      213: 4796245170663265818
+    second: VeiculosUrbanos_138
+  - first:
+      213: 8347796147957067701
+    second: VeiculosUrbanos_139
+  - first:
+      213: 1207179108901404231
+    second: VeiculosUrbanos_140
+  - first:
+      213: 7793182682150868343
+    second: VeiculosUrbanos_141
+  - first:
+      213: -7264951103486894766
+    second: VeiculosUrbanos_142
+  - first:
+      213: 9166404789531074587
+    second: VeiculosUrbanos_143
+  - first:
+      213: 7529856742218469220
+    second: VeiculosUrbanos_144
+  - first:
+      213: 4212004166509199596
+    second: VeiculosUrbanos_145
+  - first:
+      213: -2143335219002296839
+    second: VeiculosUrbanos_146
+  - first:
+      213: 1233221409803137249
+    second: VeiculosUrbanos_147
+  - first:
+      213: 7136702739104963427
+    second: VeiculosUrbanos_148
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Transito_00_HatchVermelho
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 743
+        width: 167
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0c23b4590fc1142890afd2273b64fd
+      internalID: 1524417331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_01_SedaBranco
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 732
+        width: 170
+        height: 325
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a79352d3f80e6cc46b160800f5253eae
+      internalID: -185055428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_02_PeruaAzul
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 730
+        width: 172
+        height: 334
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8bdcc614078c5146b65f35bd4eb596b
+      internalID: -1274155909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_03_SUVVerde
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 740
+        width: 188
+        height: 316
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 998dd0b5e5835094cb814a7a50971aa4
+      internalID: 313668226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_04_Taxi
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 382
+        width: 170
+        height: 310
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2246b1a45ab0e64d9d7f73c9023bf37
+      internalID: 1930866062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_05_PicapePrata
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 376
+        width: 171
+        height: 325
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0db94c8058aae824bab0cf55abbf3926
+      internalID: 1922553416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_06_VanComercial
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 374
+        width: 196
+        height: 329
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfabb2606661eb94ea87b3d6f7e30f40
+      internalID: 4427235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_07_MicroOnibus
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 362
+        width: 179
+        height: 357
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 005717b10a530f045927e889ae514e14
+      internalID: -1118467237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_08_CaminhaoBau
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 15
+        width: 190
+        height: 338
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d46407008ddf56b4e822be33d932b3a9
+      internalID: -828030134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_09_UtilitarioServico
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 27
+        width: 175
+        height: 315
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec6ee06c9c9869747b200233333c4d8d
+      internalID: -1814744697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_10_Moto
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 24
+        width: 130
+        height: 308
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60fbcb89a7603a142a2496bd5fa8f58e
+      internalID: -584875077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transito_11_HatchVinho
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 30
+        width: 172
+        height: 294
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d76991221987624b9a3579550eb837e
+      internalID: 643369205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9e4bd240af59b9542b51512850bb3cae
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Transito_00_HatchVermelho: 1524417331
+      Transito_01_SedaBranco: -185055428
+      Transito_02_PeruaAzul: -1274155909
+      Transito_03_SUVVerde: 313668226
+      Transito_04_Taxi: 1930866062
+      Transito_05_PicapePrata: 1922553416
+      Transito_06_VanComercial: 4427235
+      Transito_07_MicroOnibus: -1118467237
+      Transito_08_CaminhaoBau: -828030134
+      Transito_09_UtilitarioServico: -1814744697
+      Transito_10_Moto: -584875077
+      Transito_11_HatchVinho: 643369205
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

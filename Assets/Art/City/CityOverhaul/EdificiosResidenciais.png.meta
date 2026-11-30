@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 7f7b86a28ae99104fbc511131c464ee4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1761643003884914598
+    second: EdificiosResidenciais_0
+  - first:
+      213: 5023636723495486800
+    second: EdificiosResidenciais_1
+  - first:
+      213: 9191444513770773884
+    second: EdificiosResidenciais_2
+  - first:
+      213: 3658404148086251671
+    second: EdificiosResidenciais_3
+  - first:
+      213: 2744565447070789609
+    second: EdificiosResidenciais_4
+  - first:
+      213: 7301661127134157421
+    second: EdificiosResidenciais_5
+  - first:
+      213: 2019195537112884576
+    second: EdificiosResidenciais_6
+  - first:
+      213: 5446460920063763490
+    second: EdificiosResidenciais_7
+  - first:
+      213: 88815315985422932
+    second: EdificiosResidenciais_8
+  - first:
+      213: -4382269138909530796
+    second: EdificiosResidenciais_9
+  - first:
+      213: 4583891666885034658
+    second: EdificiosResidenciais_10
+  - first:
+      213: 3949980563540917821
+    second: EdificiosResidenciais_11
+  - first:
+      213: -4283739280591795352
+    second: EdificiosResidenciais_12
+  - first:
+      213: 4299471562841296976
+    second: EdificiosResidenciais_13
+  - first:
+      213: 1072151484550462401
+    second: EdificiosResidenciais_14
+  - first:
+      213: 2126150248514006698
+    second: EdificiosResidenciais_15
+  - first:
+      213: 7153824386064342507
+    second: EdificiosResidenciais_16
+  - first:
+      213: 1568444941866847817
+    second: EdificiosResidenciais_17
+  - first:
+      213: 8799532668369318819
+    second: EdificiosResidenciais_18
+  - first:
+      213: 4004002401497883304
+    second: EdificiosResidenciais_19
+  - first:
+      213: -5805478699859828045
+    second: EdificiosResidenciais_20
+  - first:
+      213: -5680812900018227780
+    second: EdificiosResidenciais_21
+  - first:
+      213: -6342428299538695373
+    second: EdificiosResidenciais_22
+  - first:
+      213: 4593957422292618453
+    second: EdificiosResidenciais_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Urbano_0_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 760
+        width: 188
+        height: 222
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4409b2717f7673242a0caffaf6e00b72
+      internalID: -1349982930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_0_1
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 760
+        width: 202
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15f96155a7e9091d0078684db979c3f4
+      internalID: 819899876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_0_2
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 762
+        width: 196
+        height: 224
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4299448561ee256db35e74b229b2ef75
+      internalID: 1244829823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_0_3
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 761
+        width: 196
+        height: 211
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c88fccbf5c66dd87f8c67661733a66e
+      internalID: -879133303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_0_4
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 762
+        width: 200
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73623805b8a96dcc8e060704a7c67dd2
+      internalID: 500684914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_0_5
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 764
+        width: 202
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f66d8770221a7d5418b4ae4a7a134884
+      internalID: 1343774779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_1_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 269
+        width: 200
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6093938881266e23f3e3c9696b8b4b73
+      internalID: 1823609307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_1_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 269
+        width: 203
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308202a9191ef08cf7783baea8f87575
+      internalID: 521586119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_1_2
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 269
+        width: 198
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 993ce1981a4908958261be367a997291
+      internalID: 101119787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_1_3
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 271
+        width: 211
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d23e47de1ee9ff17fd45cb8c31405e1d
+      internalID: -967189128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_1_4
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 269
+        width: 201
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 055383c7334300fdefb3b3bd9bb88555
+      internalID: 2001786204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_1_5
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 269
+        width: 204
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aed0e7e032d2fbbc0c6ce417a5fe1d7
+      internalID: 1439955904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_2_0
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 518
+        width: 186
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20350bdfa7920d1659f18a7afb43ef86
+      internalID: 106696142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_2_1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 518
+        width: 201
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 605f8b18ab7278066d53dcd346285056
+      internalID: 1168302190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_2_2
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 518
+        width: 193
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e46e7b139d0fd64dadd21cdb3e4366ff
+      internalID: 618877830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_2_3
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 518
+        width: 194
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 015a5d8fe3adb976b8c825e98a62e327
+      internalID: -844385839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_2_4
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 518
+        width: 199
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ab8934d3bd5feede24e6f98ae45699
+      internalID: -806540665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_2_5
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 518
+        width: 201
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8954e2164e9e065f5847d1f6aa83acc1
+      internalID: 86607423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_3_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 27
+        width: 198
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78de33e6ae8d0726665f46628ee6c052
+      internalID: -2129969097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_3_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 27
+        width: 204
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be2b5b70d59c8c9ecd1257de5566531a
+      internalID: 622613515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_3_2
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 27
+        width: 198
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dce3dcc2f4d153c398d56c08d93f291
+      internalID: -1203661600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_3_3
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 29
+        width: 211
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a266d29ba2492b91c1f3b0199d676eb3
+      internalID: -259268291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_3_4
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 27
+        width: 201
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a4e236eeaf775c6e8082b1a2434a1f
+      internalID: -1292170674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Urbano_3_5
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 27
+        width: 204
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40dac11b648224d3434f74de3b005119
+      internalID: -212067243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f5ba74861fd058c44aa1a734d8fc25c9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Urbano_0_0: -1349982930
+      Urbano_0_1: 819899876
+      Urbano_0_2: 1244829823
+      Urbano_0_3: -879133303
+      Urbano_0_4: 500684914
+      Urbano_0_5: 1343774779
+      Urbano_1_0: 1823609307
+      Urbano_1_1: 521586119
+      Urbano_1_2: 101119787
+      Urbano_1_3: -967189128
+      Urbano_1_4: 2001786204
+      Urbano_1_5: 1439955904
+      Urbano_2_0: 106696142
+      Urbano_2_1: 1168302190
+      Urbano_2_2: 618877830
+      Urbano_2_3: -844385839
+      Urbano_2_4: -806540665
+      Urbano_2_5: 86607423
+      Urbano_3_0: -2129969097
+      Urbano_3_1: 622613515
+      Urbano_3_2: -1203661600
+      Urbano_3_3: -259268291
+      Urbano_3_4: -1292170674
+      Urbano_3_5: -212067243
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: UrbanDiversity2
+  assetBundleName: 
+  assetBundleVariant: 
